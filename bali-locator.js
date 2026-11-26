@@ -11,7 +11,7 @@
     trigger=event.currentTarget;
     const title=card.querySelector('h3').textContent, frame=dialog.querySelector('iframe');
     dialog.querySelector('b').textContent=title;frame.title='Google Maps: '+title;
-    frame.src='https://maps.google.com/maps?'+new URLSearchParams({q:card.dataset.point,z:'16',output:'embed',hl:en?'en':'id'});
+    frame.src='https://maps.google.com/maps?'+new URLSearchParams({q:card.dataset.point||title+' '+card.querySelector('address').textContent,z:'16',output:'embed',hl:en?'en':'id'});
     dialog.querySelector('a').href=card.querySelector('a').href;dialog.showModal();
   }));
   dialog.querySelector('[data-rb-google-close]').addEventListener('click',()=>dialog.close());
@@ -29,11 +29,13 @@
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
     layer=L.layerGroup().addTo(map);
     cards.forEach(card=>{
+      if(!card.dataset.point)return;
       const point=card.dataset.point.split(',').map(Number), active=card.dataset.status==='operational',name=card.querySelector('h3').textContent;
-      const marker=L.marker(point,{title:name+' · '+(active?(en?'Operating':'Aktif'):'Coming soon'),keyboard:true,icon:L.divIcon({className:'rb-brand-pin '+(active?'rb-operating-pin':'rb-planned-pin'),html:'<span class="rb-pin-halo"></span><span class="rb-pin-face"><img src="/assets/wedison-map-mark.svg" width="22" height="22" alt=""></span>',iconSize:[36,42],iconAnchor:[18,40],popupAnchor:[0,-35]})});
+      const marker=L.marker(point,{title:name+' · '+card.querySelector('.rb-state').textContent,keyboard:true,icon:L.divIcon({className:'rb-brand-pin '+(active?'rb-operating-pin':'rb-planned-pin'),html:'<span class="rb-pin-halo"></span><span class="rb-pin-face"><img src="/assets/wedison-map-mark.svg" width="22" height="22" alt=""></span>',iconSize:[36,42],iconAnchor:[18,40],popupAnchor:[0,-35]})});
       const popup=document.createElement('div');popup.className='rb-popup';
       ['h3','.rb-state','address','a'].forEach(selector=>popup.append(card.querySelector(selector).cloneNode(true)));
       marker.bindPopup(popup,{maxWidth:260});marker.on('click',()=>pick(card,true));markers.set(card,marker);
+      if(card.dataset.status==='activation_pending')marker.options.icon.options.className+=' rb-pending-pin';
       card.querySelector('[data-rb-pin]').addEventListener('click',()=>{
         map.setView(point,16,{animate:false});render();marker.openPopup();pick(card);
         if(innerWidth<=800)wrap.querySelector('.rb-map-shell').scrollIntoView({block:'start',behavior:'auto'});
@@ -42,25 +44,25 @@
     map.on('zoomend',render);
   }else{
     wrap.querySelector('.rb-map-shell').hidden=true;
-    cards.forEach(c=>c.querySelector('[data-rb-pin]').hidden=true);
+    cards.forEach(c=>{const b=c.querySelector('[data-rb-pin]');if(b)b.hidden=true;});
   }
   function visibleCards(){return cards.filter(c=>!c.hidden);}
   function render(){
     if(!map)return;
     layer.clearLayers();
-    const visible=visibleCards(),parents=visible.map((_,i)=>i),positions=visible.map(c=>map.latLngToLayerPoint(markers.get(c).getLatLng()));
+    const visible=visibleCards().filter(c=>markers.has(c)),parents=visible.map((_,i)=>i),positions=visible.map(c=>map.latLngToLayerPoint(markers.get(c).getLatLng()));
     function root(i){while(parents[i]!==i){parents[i]=parents[parents[i]];i=parents[i];}return i;}
     if(map.getZoom()<16)for(let i=0;i<visible.length;i++)for(let j=i+1;j<visible.length;j++)if(positions[i].distanceTo(positions[j])<42)parents[root(j)]=root(i);
     const groups=new Map();visible.forEach((card,i)=>{const key=root(i);if(!groups.has(key))groups.set(key,[]);groups.get(key).push(card);});
     groups.forEach(group=>{
       if(group.length===1){const c=group[0];markers.get(c).addTo(layer);if(c===selected)markers.get(c).getElement()?.classList.add('rb-pin-selected');return;}
       const points=group.map(c=>markers.get(c).getLatLng()),bounds=L.latLngBounds(points),active=group.filter(c=>c.dataset.status==='operational').length;
-      const title=group.length+(en?' locations: ':' lokasi: ')+active+(en?' operating, ':' aktif, ')+(group.length-active)+' coming soon; '+(en?'click to zoom':'klik untuk memperbesar');
+      const title=group.length+(en?' locations: ':' lokasi: ')+active+(en?' operating, ':' aktif, ')+(group.length-active)+(en?' awaiting activation; ':' menunggu aktivasi; ')+(en?'click to zoom':'klik untuk memperbesar');
       const cluster=L.marker(bounds.getCenter(),{title,keyboard:true,icon:L.divIcon({className:'rb-cluster '+(active?'rb-cluster-mixed':'rb-cluster-planned'),html:'<span>'+group.length+'</span><i aria-hidden="true"></i>',iconSize:[42,42],iconAnchor:[21,21]})});
       cluster.on('click',()=>map.fitBounds(bounds,{padding:[60,60],maxZoom:16,animate:false}));cluster.addTo(layer);
     });
   }
-  function fit(){if(!map)return;const points=visibleCards().map(c=>markers.get(c).getLatLng());if(points.length)map.fitBounds(L.latLngBounds(points),{padding:[42,42],maxZoom:14,animate:false});render();}
+  function fit(){if(!map)return;const points=visibleCards().filter(c=>markers.has(c)).map(c=>markers.get(c).getLatLng());if(points.length)map.fitBounds(L.latLngBounds(points),{padding:[42,42],maxZoom:14,animate:false});render();}
   function draw(){
     const q=input.value.trim().toLowerCase();let count=0;selected=undefined;
     map?.closePopup();
