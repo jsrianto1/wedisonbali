@@ -96,6 +96,7 @@
   const defaults=document.body.classList.contains('bali-motion-home')
     ? {edpower:'red-glossy',athena:'white-glossy',victory:'silver-glossy',bees:'grey-glossy'}
     : {edpower:'grey-glossy',athena:'green-glossy',victory:'black-matte',bees:'white-glossy'};
+  if (product && document.body.dataset.worldInitial) defaults[product] = document.body.dataset.worldInitial;
   new Set(groups.map(g=>g.dataset.colorModel)).forEach(model=>{
     const button=groups.find(g=>g.dataset.colorModel===model).querySelector(`[data-color="${defaults[model]}"]`);
     groups.filter(g=>g.dataset.colorModel===model).forEach(g=>{
