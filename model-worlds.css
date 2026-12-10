@@ -81,3 +81,11 @@
  .mw-colours,.mw-charging{padding-inline:6vw}
  .mw-paint-photo{height:clamp(210px,70vw,365px)}
 }
+
+/* Shared retail pages retain their forms and data, with a calmer editorial header. */
+main>.hub-heading,main>.rb-hero,.retail-price-page>.retail-heading,main>.baas-intro{color:#1e352c}
+.rb-hero .br-button,.hub-heading .br-button{background:#155943}
+.rb-hero figure{background:#e7ebe2}
+.rb-hero figure img{object-fit:contain}
+.mw-studio-inset{background:#e7ebe2}
+.mw-studio-inset img{box-sizing:border-box;object-fit:contain!important;padding:14px}
