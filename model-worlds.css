@@ -167,3 +167,59 @@ main>.hub-heading,main>.rb-hero,.retail-price-page>.retail-heading,main>.baas-in
  .mw-rider-copy p:not(.br-eyebrow){margin-bottom:20px}
  .mw-rider-credit{position:relative;left:auto;bottom:auto;margin:0 5vw;display:inline-block}
 }
+
+/* Campaign rail: one story per frame, with the next frame visible. Native snap works without JS. */
+#motor .mw-campaign-rail{position:relative;display:flex;grid-template-columns:none;align-items:stretch;gap:clamp(14px,1.6vw,28px);width:100%;max-width:100%;min-width:0;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:4px;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#a9b9a9 transparent;padding:5px 4px 16px}
+#motor .mw-campaign-card{flex:0 0 min(72%,1150px);min-width:0;scroll-snap-align:start;overflow:hidden;border:none;border-radius:16px!important;background:#28342a!important;color:#fff;display:flex;flex-direction:column;padding:0;box-shadow:none}
+.mw-campaign-visual-link{display:block;color:inherit;text-decoration:none;overflow:hidden}
+.mw-campaign-rail .mw-campaign-visual-link .model-entry-photo{display:block;position:relative;border-radius:0;aspect-ratio:1100/750}
+.mw-campaign-caption{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex:1;padding:20px clamp(17px,2.7vw,38px) 24px;background:#26362c;color:#f7f6ed}
+#motor .mw-campaign-caption h3{font-family:var(--mw-type);font-size:clamp(30px,4vw,64px);font-weight:620;line-height:1;margin:0 0 8px;color:inherit;letter-spacing:-.035em}
+.mw-campaign-caption p{font-size:14px;line-height:1.3;margin:0;color:#e0e7da}
+.mw-campaign-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.mw-campaign-actions a{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:7px 14px;border:1px solid #d4ddca;border-radius:5px;color:#f7f6ed;font-size:13px;font-weight:650;text-decoration:none}
+.mw-campaign-actions .model-entry{background:#edf1e5;border-color:#edf1e5;color:#213d30}
+.mw-campaign-actions a:hover{text-decoration:underline;text-underline-offset:3px}
+.mw-campaign-controls:not([hidden]){display:flex;gap:8px;justify-content:flex-end;margin:0 0 12px}
+.mw-campaign-controls button{width:44px;height:44px;border:1px solid #abbcae;border-radius:50%;background:#f7f8f0;color:#245544;font-size:20px;cursor:pointer}
+.mw-campaign-controls button[disabled]{opacity:.43;cursor:default}
+.mw-campaign-rail:focus-visible,.mw-campaign-controls button:focus-visible{outline:2px solid #215b43;outline-offset:3px}
+.mw-campaign-card a:focus-visible{outline:2px solid #fff;outline-offset:-3px}
+
+/* Detail hero: the whole scene is one image; the left text column stays within the copy-safe area. */
+.mw-model-hero{--model-ink:#fff;--model-ground:#282d25;color:var(--model-ink)}
+.mw-model-hero[data-world="athena"]{--model-ground:#383027}
+.mw-model-hero[data-world="bees"]{--model-ground:#362e23}
+.mw-model-hero[data-world="bees-pro"],.mw-model-hero[data-world="victory"]{--model-ground:#262e31}
+.mw-model-canvas{position:relative;isolation:isolate;display:grid;align-items:center;min-height:max(490px,56.25vw);background:var(--model-ground)}
+.mw-campaign-picture,.mw-model-canvas::after{position:absolute;inset:0;z-index:-2}
+.mw-campaign-picture img{display:block;width:100%;height:100%;object-fit:cover;object-position:right center}
+.mw-model-canvas::after{content:"";z-index:-1;background:linear-gradient(90deg,#111910e8 0%,#111910af 27%,#11191046 42%,transparent 57%);pointer-events:none}
+.mw-model-copy{width:min(33%,550px);margin-left:clamp(24px,6vw,128px);padding:58px 0}
+.mw-model-copy .br-eyebrow{color:#f2f2e6;margin:0 0 14px}
+.mw-model-copy h1{font:650 clamp(54px,6.5vw,126px)/.96 var(--mw-type);letter-spacing:-.04em;color:#fff;margin:0 0 16px}
+.mw-model-copy .mw-tagline{color:#fff;font-size:clamp(18px,2vw,30px);font-weight:600;line-height:1.17;margin:0 0 10px}
+.mw-model-intro{color:#fff;max-width:37ch;font-size:clamp(14px,1.15vw,18px);line-height:1.55;margin:0 0 22px}
+.mw-model-copy .br-button{background:#edf1e5;border-color:#edf1e5;color:#213d30!important}
+.mw-model-copy .br-link{color:#fff;border-color:#e9efdf}
+.mw-model-copy a:focus-visible{outline:2px solid white;outline-offset:4px}
+.mw-model-links{display:flex;flex-wrap:wrap;gap:0 clamp(16px,4vw,48px);padding:0 5vw;border-bottom:1px solid #d9ded1;background:#f4f5ee}
+.mw-model-links a{display:inline-flex;align-items:center;min-height:48px;color:#214737;font-size:13px;font-weight:650;text-decoration:none}
+.mw-model-links a:hover{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:900px){
+ .mw-model-canvas{display:block;min-height:0}
+ .mw-model-canvas::after{display:none}
+ .mw-campaign-picture{position:relative;display:block;z-index:0;aspect-ratio:4/3}
+ .mw-campaign-picture img{object-position:center}
+ .mw-campaign-picture::after{content:"";position:absolute;inset:auto 0 0;height:8%;background:linear-gradient(transparent,var(--model-ground));pointer-events:none}
+ .mw-model-copy{width:auto;margin:0;padding:14px 5vw 25px}
+ .mw-model-copy h1{font-size:clamp(48px,10vw,82px);margin-bottom:10px}
+ .mw-model-copy .br-eyebrow{margin-bottom:9px}
+ .mw-model-intro{margin-bottom:16px}
+}
+@media(max-width:760px){
+ #motor .mw-campaign-card{flex-basis:88%;border-radius:12px!important}
+ .mw-campaign-caption{display:block;padding:14px 14px 16px}
+ .mw-campaign-actions{margin-top:12px}
+ .mw-campaign-actions a{min-height:44px;padding-inline:8px;font-size:12px}
+}
