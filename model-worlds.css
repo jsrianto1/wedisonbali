@@ -212,16 +212,16 @@ main>.hub-heading,main>.rb-hero,.retail-price-page>.retail-heading,main>.baas-in
  .mw-campaign-picture[data-campaign-edition] img{object-fit:contain;object-position:center right}
 }
 
-#galeri.mw-gallery{scroll-margin-top:140px;--mw-gallery-matte:#e7e2d8}
-#galeri.mw-gallery[data-world="athena"]{--mw-gallery-matte:#e7ddca}
-#galeri.mw-gallery[data-world="tank"]{--mw-gallery-matte:#dedfd4}
+#galeri.mw-gallery{scroll-margin-top:140px;--mw-gallery-matte:#e7e2d8;--mw-floor-shadow:6.8%}
+#galeri.mw-gallery[data-world="athena"]{--mw-gallery-matte:#e7ddca;--mw-floor-shadow:8.5%}
+#galeri.mw-gallery[data-world="tank"]{--mw-gallery-matte:#dedfd4;--mw-floor-shadow:8.5%}
 #galeri.mw-gallery[data-world="victory"],#galeri.mw-gallery[data-world="bees-pro"]{--mw-gallery-matte:#dbe0e3}
 #galeri.mw-gallery .gallery-view{position:relative;isolation:isolate;overflow:hidden;height:clamp(350px,36vw,625px);min-height:0;max-height:none;aspect-ratio:auto;border-radius:12px;background:var(--mw-gallery-matte)}
 .mw-gallery .gallery-view>.mw-gallery-scenery{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center bottom;z-index:-2}
 .mw-gallery .gallery-view:not([data-scene-active])>.mw-gallery-scenery{visibility:hidden}
-.mw-gallery .gallery-view[data-scene-active]::before{content:"";position:absolute;inset:auto 26% 9%;height:8%;background:radial-gradient(ellipse,#14161070,transparent 68%);z-index:-1}
+.mw-gallery .gallery-view[data-scene-active]::before{content:"";position:absolute;inset:auto 27% var(--mw-floor-shadow);height:4.5%;background:radial-gradient(ellipse at 55% 52%,#14161078,transparent 68%);z-index:-1}
 #galeri.mw-gallery .gallery-view>#gallery-main{position:absolute;inset:4% 5%;width:90%;height:92%;object-fit:contain}
-#galeri.mw-gallery .gallery-view[data-scene-active]>#gallery-main{inset:5% 18% auto;width:64%;height:86%;object-position:center bottom;filter:drop-shadow(2px 7px 7px #11181038)}
+#galeri.mw-gallery .gallery-view[data-scene-active]>#gallery-main{inset:5% 18% auto;width:64%;height:86%;object-position:center bottom}
 .mw-gallery-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0 16px;border-bottom:1px solid #d5dbce}
 .mw-gallery-bar p{margin:0;color:#345548;font-size:13px}
 .mw-gallery-bar .gallery-zoom{position:static;flex:none;background:#22563f;color:#fff;min-height:44px;border:0;border-radius:4px;padding:8px 18px}
