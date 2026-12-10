@@ -1,4 +1,4 @@
-/* Catalogue photography sits on plain paper, not simulated locations. */
+/* Product images and editorial model settings. */
 [data-world="edpower"]{--mw-paper:#eee9e0;--mw-type:var(--heading,var(--body))}
 [data-world="victory"]{--mw-paper:#e5eaed;--mw-type:'Barlow Condensed',sans-serif}
 [data-world="athena"]{--mw-paper:#eee5d7;--mw-type:Georgia,serif}
@@ -117,15 +117,16 @@ main>.hub-heading,main>.rb-hero,.retail-price-page>.retail-heading,main>.baas-in
 
 .compact-model[data-world="tank"] .mw-card-unit{padding:0;object-position:center}
 
-/* Tank: studio silhouette, dark editorial hero and separate photographed component views. */
-[data-next-product="tank"] .mw-scene.np-hero{background:#14262d;--mw-ink:#f0f5f6;--mw-sub:#cbd9de}
+/* Tank: rocky highland editorial and separate photographed component views. */
+[data-next-product="tank"] .mw-scene.np-hero{background:#232921;--mw-ink:#faf6eb;--mw-sub:#d6d6c4}
 [data-next-product="tank"] .mw-scene .br-scene-copy h1,
 [data-next-product="tank"] .mw-scene .br-scene-copy .mw-tagline,
 [data-next-product="tank"] .mw-scene .br-link{color:var(--mw-ink)}
 [data-next-product="tank"] .mw-scene .br-button{background:#e4f1ed;color:#143e35!important;border-color:#e4f1ed}
-[data-next-product="tank"] .mw-scene-foot{border-color:#536570}
-[data-next-product="tank"] .mw-scene .mw-tank-original{background:#dfe5f0}
-[data-next-product="tank"] .mw-tank-original figcaption{background:#dfe5f0;color:#2d3c48}
+[data-next-product="tank"] .mw-scene-foot{border-color:#5b6455}
+[data-next-product="tank"] .mw-scene .mw-tank-original{height:auto;aspect-ratio:auto;grid-template-rows:auto auto;align-self:center;background:#30372b}
+[data-next-product="tank"] .mw-tank-original img{display:block;height:auto;width:100%;aspect-ratio:3/2}
+[data-next-product="tank"] .mw-tank-original figcaption{background:#30372b;color:#dedfce}
 [data-next-product="tank"] .mw-paint-option{position:relative}
 [data-next-product="tank"] .mw-paint-option img{padding:0}
 .mw-version{position:absolute;bottom:0;left:0;right:0;padding:8px 12px;background:#f6f6f0e8;color:#2b4137;font-size:11px}
