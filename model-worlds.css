@@ -206,6 +206,11 @@ main>.hub-heading,main>.rb-hero,.retail-price-page>.retail-heading,main>.baas-in
 .mw-model-links{display:flex;flex-wrap:wrap;gap:0 clamp(16px,4vw,48px);padding:0 5vw;border-bottom:1px solid #d9ded1;background:#f4f5ee}
 .mw-model-links a{display:inline-flex;align-items:center;min-height:48px;color:#214737;font-size:13px;font-weight:650;text-decoration:none}
 .mw-model-links a:hover{text-decoration:underline;text-underline-offset:3px}
+@media(min-width:901px){
+ .mw-model-canvas:has([data-campaign-edition="bees-together"]){--bees-height:clamp(480px,calc(100svh - 104px),780px);min-height:0;height:var(--bees-height);background:#242721}
+ .mw-campaign-picture[data-campaign-edition="bees-together"]{inset:0 0 0 auto;width:min(90%,calc(var(--bees-height) * 1.778));mask-image:linear-gradient(to right,transparent,black 28%)}
+ .mw-campaign-picture[data-campaign-edition="bees-together"] img{object-fit:contain;object-position:center right}
+}
 
 #galeri.mw-gallery{scroll-margin-top:140px;--mw-gallery-matte:#e7e2d8}
 #galeri.mw-gallery[data-world="athena"]{--mw-gallery-matte:#e7ddca}
