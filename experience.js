@@ -10,7 +10,12 @@
       main.src = button.dataset.photo;
       main.srcset = button.dataset.photoSrcset || '';
       main.sizes = '(max-width: 700px) 100vw, 90vw';
-      main.alt = button.dataset.caption + ' Wedison ' + document.body.dataset.model;
+      const gallery = main.closest('.gallery-section');
+      const stage = main.closest('.gallery-view');
+      stage?.toggleAttribute('data-scene-active', button.hasAttribute('data-gallery-scene'));
+      main.alt = button.hasAttribute('data-gallery-scene')
+        ? 'Wedison ' + gallery.dataset.modelName
+        : button.dataset.caption + ' · Wedison ' + (gallery?.dataset.modelName || document.body.dataset.model);
       caption.textContent = button.dataset.caption;
     });
   });
