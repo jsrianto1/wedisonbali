@@ -206,24 +206,10 @@ main>.hub-heading,main>.rb-hero,.retail-price-page>.retail-heading,main>.baas-in
 .mw-model-links{display:flex;flex-wrap:wrap;gap:0 clamp(16px,4vw,48px);padding:0 5vw;border-bottom:1px solid #d9ded1;background:#f4f5ee}
 .mw-model-links a{display:inline-flex;align-items:center;min-height:48px;color:#214737;font-size:13px;font-weight:650;text-decoration:none}
 .mw-model-links a:hover{text-decoration:underline;text-underline-offset:3px}
-[data-verified-product] .mw-model-canvas{height:clamp(465px,calc(100svh - 104px),800px);min-height:0;overflow:hidden}
-[data-verified-product] .mw-model-visual{position:absolute;inset:0;z-index:-2;isolation:isolate}
-[data-verified-product] .mw-hero-backdrop{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center bottom;z-index:-2}
-[data-verified-product] .mw-model-visual::before{content:"";position:absolute;bottom:6%;left:49%;right:8%;height:12%;background:radial-gradient(ellipse,#12150eb8,transparent 68%);z-index:-1}
-[data-verified-product] .mw-campaign-picture{inset:9% 5% 10% 44%;z-index:0}
-[data-verified-product] .mw-campaign-picture img{object-fit:contain;object-position:center bottom;filter:drop-shadow(2px 8px 7px #151a1554)}
-[data-verified-product] .mw-model-canvas::after{background:linear-gradient(90deg,#152018f2 0%,#152018b8 25%,#15201824 45%,transparent 58%)}
-@media(max-width:900px){
- [data-verified-product] .mw-model-canvas{height:auto}
- [data-verified-product] .mw-model-visual{position:relative;inset:auto;z-index:0;aspect-ratio:4/3}
- [data-verified-product] .mw-campaign-picture{position:absolute;inset:7% 8% 9%;aspect-ratio:auto}
- [data-verified-product] .mw-campaign-picture::after{display:none}
- [data-verified-product] .mw-model-visual::before{left:10%;right:10%}
-}
 @media(min-width:901px){
- .mw-model-canvas:has([data-campaign-edition="bees-together"]){--bees-height:clamp(480px,calc(100svh - 104px),780px);min-height:0;height:var(--bees-height);background:#242721}
- .mw-campaign-picture[data-campaign-edition="bees-together"]{inset:0 0 0 auto;width:min(90%,calc(var(--bees-height) * 1.778));mask-image:linear-gradient(to right,transparent,black 28%)}
- .mw-campaign-picture[data-campaign-edition="bees-together"] img{object-fit:contain;object-position:center right}
+ .mw-model-canvas:has([data-campaign-edition]){--mw-hero-height:clamp(480px,calc(100svh - 104px),780px);min-height:0;height:var(--mw-hero-height)}
+ .mw-campaign-picture[data-campaign-edition]{inset:0 0 0 auto;width:min(90%,calc(var(--mw-hero-height) * 1.778));mask-image:linear-gradient(to right,transparent,black 28%)}
+ .mw-campaign-picture[data-campaign-edition] img{object-fit:contain;object-position:center right}
 }
 
 #galeri.mw-gallery{scroll-margin-top:140px;--mw-gallery-matte:#e7e2d8}
