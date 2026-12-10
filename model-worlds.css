@@ -32,7 +32,7 @@
 .model-entry-photo img.mw-card-unit{padding:clamp(12px,2.1vw,30px)}
 .compact-model[data-world] .model-entry-photo{background:var(--mw-paper);aspect-ratio:1.48}
 .compact-model[data-world]{scroll-margin-top:100px}
-.mw-card-kind{display:block;margin-top:7px;color:#4c6558;font-size:13px}
+.mw-card-kind{display:block;margin-top:7px;color:#40594c;font-size:13px;line-height:1.4}
 
 .mw-colours,.mw-charging{padding:clamp(44px,6vw,96px) 5vw;background:#f2f2e8;color:#173e36;scroll-margin-top:105px}
 .mw-colours{display:grid;grid-template-columns:minmax(230px,.65fr) minmax(0,1.35fr);gap:32px;align-items:center}
@@ -89,3 +89,27 @@ main>.hub-heading,main>.rb-hero,.retail-price-page>.retail-heading,main>.baas-in
 .rb-hero figure img{object-fit:contain}
 .mw-studio-inset{background:#e7ebe2}
 .mw-studio-inset img{box-sizing:border-box;object-fit:contain!important;padding:14px}
+
+/* The scene is a separate photograph, never a layer behind the real motorcycle. */
+.mw-character{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);padding:clamp(24px,5vw,76px) 5vw;gap:0;background:#f7f7ef;scroll-margin-top:100px}
+.mw-character figure{margin:0;position:relative;align-self:center;background:#e6e9e2}
+.mw-character figure img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block}
+.mw-character figcaption{font-size:11px;line-height:1.4;padding:10px 14px;color:#2f4339}
+.mw-character-copy{background:var(--mw-paper);padding:clamp(20px,4vw,65px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;color:#1e352c}
+.mw-character-copy .br-eyebrow{margin:0 0 14px}
+.mw-character h2{font-family:var(--mw-type);font-size:clamp(38px,4.7vw,72px);line-height:.98;letter-spacing:-.035em;margin:0 0 16px}
+.mw-character-copy p:not(.br-eyebrow){margin:0 0 13px;font-size:15px;max-width:44ch;line-height:1.65;color:#354e42}
+@media(max-width:760px){
+ .mw-character{grid-template-columns:1fr;padding-block:32px}
+ .mw-character-copy{padding:24px 20px 28px}
+}
+
+.mw-card-world{display:block;aspect-ratio:5/1;border-bottom:1px solid #ced6ca;overflow:hidden;background:var(--mw-paper);margin-top:4px}
+.mw-card-world img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 58%}
+@media(max-width:760px){.mw-card-world{aspect-ratio:3.8/1}}
+
+.mw-character-detail{display:inline-flex;align-items:center;gap:12px;min-height:64px;color:#1e352c;text-decoration:none;font-weight:650;line-height:1.3;font-size:13px;margin-top:5px}
+.mw-character-detail img{width:88px;height:64px;object-fit:cover;background:#fff;border:1px solid #ced5cb}
+.mw-character-detail small{display:block;margin-bottom:4px;color:#40594c;font-size:11px;font-weight:500}
+.mw-character-detail:hover span{text-decoration:underline;text-underline-offset:3px}
+.mw-character-detail:focus-visible{outline:3px solid #156145;outline-offset:4px}
