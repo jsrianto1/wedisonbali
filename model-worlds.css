@@ -22,8 +22,8 @@
 .mw-scene .br-link{color:var(--mw-ink);border-color:#85978b}
 .mw-scene .br-scene-unit,.mw-scene .mw-tank-original{position:relative;inset:auto;display:grid;place-items:center;grid-template:minmax(0,1fr) / minmax(0,1fr);width:100%;height:clamp(365px,43vw,610px);min-height:0;margin:0;background:var(--mw-paper);overflow:hidden;aspect-ratio:auto}
 .mw-scene .br-scene-unit>img.br-unit{width:100%;height:100%;min-height:0;max-width:none;max-height:100%;padding:clamp(24px,3vw,54px);object-position:center;filter:none}
-.mw-scene .mw-tank-original{grid-template-rows:minmax(0,1fr) auto}
-.mw-scene .mw-tank-original img{width:100%;height:100%;padding:clamp(10px,2vw,28px);object-fit:contain;border-radius:0}
+.mw-scene .mw-tank-original{grid-template-rows:minmax(0,1fr) auto;background:#e5e0d6}
+.mw-scene .mw-tank-original img{width:min(100%,590px);height:100%;object-fit:cover;object-position:50% 72%;border-radius:0}
 .mw-tank-original figcaption{justify-self:stretch;background:var(--mw-paper);color:#514c44;padding:8px 12px;font-size:11px}
 .mw-scene-foot{grid-column:1/-1;display:flex;align-items:center;gap:clamp(14px,3vw,48px);min-height:56px;margin-top:18px;border-block:1px solid #ccd5c9;flex-wrap:wrap}
 .mw-scene-foot a{color:var(--mw-ink);font-weight:600;font-size:12px;text-decoration:none;padding:12px 0}
@@ -71,7 +71,8 @@
  .mw-scene .br-actions{gap:4px 16px}
  .mw-scene .br-link{font-size:12px;min-height:40px}
  .mw-scene .br-scene-unit,.mw-scene .mw-tank-original{min-height:0;height:auto;aspect-ratio:1.26}
- .mw-scene .mw-tank-original img{object-position:center;padding:12px}
+ .mw-scene .mw-tank-original{aspect-ratio:4/5}
+ .mw-scene .mw-tank-original img{width:100%}
  .mw-scene .br-scene-unit>img.br-unit{padding:20px 16px}
  .mw-scene-foot{min-height:48px;gap:0 16px;margin-top:12px}
  .mw-scene-foot a{font-size:11px}
@@ -113,3 +114,5 @@ main>.hub-heading,main>.rb-hero,.retail-price-page>.retail-heading,main>.baas-in
 .mw-character-detail small{display:block;margin-bottom:4px;color:#40594c;font-size:11px;font-weight:500}
 .mw-character-detail:hover span{text-decoration:underline;text-underline-offset:3px}
 .mw-character-detail:focus-visible{outline:3px solid #156145;outline-offset:4px}
+
+.compact-model[data-world="tank"] .mw-card-unit{width:62%;margin-inline:auto;padding:0;object-fit:cover;object-position:center 72%}
