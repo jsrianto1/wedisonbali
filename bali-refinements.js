@@ -35,7 +35,7 @@
       film.play().then(()=>{button.hidden=true;}).catch(error=>{button.disabled=false;button.hidden=false;button.textContent=label;if(error.name!=='AbortError')document.querySelector('.film-error').hidden=false;});
     });
     film.addEventListener('playing',()=>{button.hidden=true;document.querySelector('.film-error').hidden=true;});
-    film.addEventListener('ended',()=>{button.disabled=false;button.hidden=false;button.textContent=en?'Watch again ↗':'Tonton lagi ↗';});
+    film.addEventListener('ended',()=>{button.disabled=false;button.hidden=false;button.textContent=en?'Watch again':'Tonton lagi';});
     film.addEventListener('error',()=>{button.disabled=false;button.hidden=false;button.textContent=label;document.querySelector('.film-error').hidden=false;});
     document.addEventListener('visibilitychange',()=>{if(document.hidden)film.pause();});
     if('IntersectionObserver' in window)new IntersectionObserver(entries=>{if(!entries[0].isIntersecting&&!film.paused)film.pause();},{threshold:.05}).observe(film);

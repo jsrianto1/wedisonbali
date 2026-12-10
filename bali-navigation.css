@@ -24,3 +24,15 @@
 @media(max-width:1080px){.bali-motion-edition .bn-header .desktop-nav,.bali-motion-edition .bn-header .nav-cta{display:none}.bali-motion-edition .bn-header .menu-toggle{display:flex}.bn-actions{margin-left:auto}.bali-motion-edition .bn-header .language-switch{margin-left:0}}
 @media(max-width:680px){.bali-motion-edition .bn-header{top:8px;height:64px;margin:8px 10px 0;padding:0 13px;gap:8px;border-radius:18px}.bali-motion-edition .bn-header .brand img{width:128px}.bn-header .brand{gap:8px}.bali-motion-edition .bn-header .brand>span{font-size:8px!important;padding-left:8px}.bn-actions{gap:8px}.bn-header .language-switch a{min-width:27px;min-height:30px}.bali-motion-edition .bn-header .menu-toggle{height:38px;width:38px}.bali-motion-edition .bn-mobile{top:82px;inset-inline:10px;height:calc(100dvh - 94px);padding:20px;border-radius:19px}.bn-mobile-shortcuts{column-gap:16px}.bn-mobile-links{column-gap:16px}}
 @media(max-width:359px){.bn-header .brand>span{display:none}.bali-motion-edition .bn-mobile{padding:16px}.bn-mobile-shortcuts .bn-destination strong{font-size:13px}.bn-mobile-links .bn-destination strong{font-size:12px}}
+
+/* Equal catalogue treatment for all six models, without directional ornaments. */
+.bn-disclosure-mark::before{content:"+";font-size:15px;font-weight:500}
+.bn-dropdown[open] .bn-disclosure-mark::before{content:"−"}
+.bn-header .bn-motors .bn-mega{grid-template-columns:210px minmax(0,1fr);width:min(920px,calc(100vw - 40px))}
+.bn-header .bn-bike-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.bali-motion-edition .bn-header .bn-bike>span{font-size:16px;justify-content:center;text-align:center}
+.bn-bike-grid .bn-bike img{height:102px}
+.bali-motion-edition .bn-header .nav-cta{padding:0 17px;justify-content:center}
+.bali-motion-edition .bn-mobile .bn-mobile-cta{justify-content:center}
+.bali-motion-edition .bn-mobile .bn-bike>span{justify-content:center;text-align:center;font-size:15px}
+body .circle-link[data-text-control],body button[data-text-control]{width:auto;min-width:44px;height:auto;padding:7px 10px;line-height:1.2;font-size:11px;white-space:nowrap}

@@ -223,3 +223,69 @@ main>.hub-heading,main>.rb-hero,.retail-price-page>.retail-heading,main>.baas-in
  .mw-campaign-actions{margin-top:12px}
  .mw-campaign-actions a{min-height:44px;padding-inline:8px;font-size:12px}
 }
+
+/* A path to every card exists before script load; desktop also supports click-and-drag. */
+#motor .mw-campaign-controls{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 14px}
+.mw-campaign-select{display:flex;align-items:center;flex-wrap:wrap;gap:6px;min-width:0}
+.mw-campaign-select a{display:inline-flex;align-items:center;min-height:37px;padding:6px 11px;border:1px solid #b9c7b7;border-radius:6px;color:#245544;font-size:13px;font-weight:650;text-decoration:none;white-space:nowrap}
+.mw-campaign-select a:hover{background:#e3eee0}
+.mw-campaign-select a[aria-current="true"]{background:#245544;border-color:#245544;color:#fff}
+.mw-campaign-select a:focus-visible{outline:2px solid #245544;outline-offset:2px}
+.mw-campaign-steps:not([hidden]){display:flex;gap:8px}
+.mw-campaign-visual-link{scroll-margin-top:102px}
+.mw-campaign-rail .mw-card-unit.mw-card-fallback{object-fit:contain;padding:clamp(18px,4vw,55px)}
+#motor .mw-campaign-rail.is-grabbing{scroll-snap-type:none;user-select:none;cursor:grabbing}
+@media(pointer:fine){.mw-campaign-visual-link{cursor:grab}.mw-campaign-rail.is-grabbing :is(a,img){cursor:grabbing}}
+@media(max-width:570px){
+ #motor .mw-campaign-controls{align-items:flex-start}
+ .mw-campaign-select a{min-height:33px;padding-inline:7px;font-size:12px}
+ .mw-campaign-steps button{width:39px;height:39px}
+}
+
+/* Keep each Tank catalogue photo at native aspect ratio; its caption is a separate row. */
+[data-next-product="tank"] .mw-colours fieldset{max-width:820px;width:100%;justify-self:center}
+[data-next-product="tank"] .mw-paint-photo{display:block;height:auto;padding:0;background:transparent;overflow:hidden;border:1px solid #d7decf;border-radius:12px}
+[data-next-product="tank"] .mw-paint-option{height:auto;background:#eef0e6}
+[data-next-product="tank"] .mw-paint-option img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:contain;padding:0}
+[data-next-product="tank"] .mw-version{position:static;display:block;padding:10px 15px;border-top:1px solid #d7decf;background:#f4f5ec;color:#29473c;font-size:12px}
+
+/* Align labels and values without changing specification content. */
+#spesifikasi{scroll-margin-top:108px}
+#spesifikasi .np-spec-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:stretch}
+#spesifikasi .np-spec-grid .future-spec-group{min-width:0;background:#fcfcf6;border:1px solid #d9e0d5;border-radius:12px;padding:clamp(16px,2.1vw,30px)}
+#spesifikasi .np-spec-grid h3{margin:0 0 12px;font-size:clamp(18px,1.65vw,24px);line-height:1.15}
+#spesifikasi .np-spec-grid dl{margin:0}
+#spesifikasi :is(.np-spec-grid,.ps-spec-layout) dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,44%);gap:12px;align-items:baseline;min-width:0;padding:10px 0;border-top:1px solid #dce3d7;font-size:14px;line-height:1.4}
+#spesifikasi :is(.np-spec-grid,.ps-spec-layout) dt{margin:0;color:#3c554a;min-width:0}
+#spesifikasi :is(.np-spec-grid,.ps-spec-layout) dd{margin:0;text-align:right;color:#173e36;font-weight:620;font-variant-numeric:tabular-nums;min-width:0;overflow-wrap:anywhere}
+@media(max-width:760px){
+ #spesifikasi .np-spec-grid{grid-template-columns:1fr;gap:12px}
+ #spesifikasi :is(.np-spec-grid,.ps-spec-layout) dl>div{font-size:13px;gap:8px}
+}
+
+/* Homepage charging feature: real installation, clear map and app links. */
+.mw-home-charge{width:min(90%,1740px);margin:clamp(38px,6vw,92px) auto;display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,1fr);align-items:stretch;border:1px solid #d5ddd1;border-radius:16px;overflow:hidden;background:#f5f6ef;scroll-margin-top:110px}
+.mw-home-charge-photo{display:flex;flex-direction:column;margin:0;min-width:0;min-height:0;background:#e9efe5}
+.mw-home-charge-photo img{width:100%;height:100%;flex:1;min-height:0;display:block;object-fit:cover;object-position:center}
+.mw-home-charge-photo figcaption{color:#334d41;font-size:12px;padding:10px 18px;border-top:1px solid #d5ddd1}
+.mw-home-charge-content{align-self:center;padding:clamp(25px,4.5vw,72px);color:#173e36}
+.mw-home-charge-content .br-eyebrow{margin:0 0 12px;color:#4d6558}
+.mw-home-charge-content h2{font-size:clamp(33px,4.35vw,73px);line-height:1.02;letter-spacing:-.055em;margin:0 0 18px;max-width:13ch}
+.mw-home-charge-content p:not(.br-eyebrow){max-width:40ch;font-size:15px;line-height:1.55;margin:0 0 22px;color:#3e594d}
+.mw-charge-map-link{display:inline-flex;min-height:46px;align-items:center;background:#21533f;color:#fff;padding:0 17px;border-radius:6px;font-size:14px;font-weight:670;text-decoration:none}
+.mw-charge-map-link:hover{background:#164534}
+.mw-home-charge-download{margin-top:22px;padding-top:14px;border-top:1px solid #d9e2d5}
+.mw-home-charge-download b{display:block;font-size:12px;margin-bottom:9px;color:#425b4d}
+.mw-home-charge-download>div{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.mw-home-charge-download img{display:block;width:auto;height:35px}
+.mw-home-charge a:focus-visible{outline:2px solid #21533f;outline-offset:3px}
+.mw-campaign-steps button{width:auto;min-width:64px;min-height:38px;height:auto;padding:6px 10px;border-radius:6px;font-size:12px;font-weight:650}
+@media(max-width:760px){
+ .mw-home-charge{grid-template-columns:1fr;border-radius:12px}
+ .mw-home-charge-photo img{aspect-ratio:4/3;height:auto}
+ .mw-home-charge-content{padding:22px}
+}
+@media(max-width:570px){
+ #motor .mw-campaign-controls{flex-wrap:wrap;gap:8px}
+ .mw-campaign-steps button{width:auto;height:auto}
+}
