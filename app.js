@@ -66,7 +66,7 @@
   const comparison = document.getElementById('comparison');
   const variant = document.getElementById('variant');
   if (!comparison && !variant) return;
-  fetch('/assets/models.json?v=spec20261118').then(response => {
+  fetch('/assets/models.json?v=otr20261219').then(response => {
     if (!response.ok) throw new Error('Catalog unavailable');
     return response.json();
   }).then(models => {

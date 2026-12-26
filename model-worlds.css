@@ -6,7 +6,7 @@
 [data-world="bees-pro"]{--mw-paper:#e3e8ea;--mw-type:var(--heading,var(--body))}
 [data-world="tank"]{--mw-paper:#e5e0d6;--mw-type:'Barlow Condensed',sans-serif}
 [data-world="home"]{--mw-paper:#e7ebe2;--mw-type:var(--heading,var(--body))}
-.mw-scene,[data-next-product] .mw-scene.np-hero{--mw-ink:#1e352c;--mw-sub:#40564a;position:relative;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:stretch;gap:0;margin:0;padding:32px 5vw 0;min-height:0;height:auto;background:#f7f7ef}
+.mw-scene,[data-next-product] .mw-scene.np-hero{--mw-ink:#1e352c;--mw-sub:#40564a;position:relative;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:stretch;gap:0;margin:0;padding:32px 5vw 0;min-height:0;height:auto;background:#f4f8fc}
 .mw-scene:before{display:none}
 .mw-scene .br-scene-copy,.mw-scene.mw-home .br-scene-copy{align-self:center;width:auto;max-width:none;padding:42px clamp(18px,4vw,70px) 46px 0}
 .mw-scene .br-eyebrow{color:var(--mw-sub);letter-spacing:.045em;margin:0 0 16px}
@@ -91,7 +91,7 @@ main>.hub-heading,main>.rb-hero,.retail-price-page>.retail-heading,main>.baas-in
 .mw-studio-inset img{box-sizing:border-box;object-fit:contain!important;padding:14px}
 
 /* The scene is a separate photograph, never a layer behind the real motorcycle. */
-.mw-character{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);padding:clamp(24px,5vw,76px) 5vw;gap:0;background:#f7f7ef;scroll-margin-top:100px}
+.mw-character{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);padding:clamp(24px,5vw,76px) 5vw;gap:0;background:#f4f8fc;scroll-margin-top:100px}
 .mw-character figure{margin:0;position:relative;align-self:center;background:#e6e9e2}
 .mw-character figure img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block}
 .mw-character figcaption{font-size:11px;line-height:1.4;padding:10px 14px;color:#2f4339}
@@ -178,7 +178,7 @@ main>.hub-heading,main>.rb-hero,.retail-price-page>.retail-heading,main>.baas-in
 .mw-campaign-caption p{font-size:14px;line-height:1.3;margin:0;color:#e0e7da}
 .mw-campaign-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .mw-campaign-actions a{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:7px 14px;border:1px solid #d4ddca;border-radius:5px;color:#f7f6ed;font-size:13px;font-weight:650;text-decoration:none}
-.mw-campaign-actions .model-entry{background:#edf1e5;border-color:#edf1e5;color:#213d30}
+.mw-campaign-actions .model-entry{background:#e7eef5;border-color:#e7eef5;color:#213d30}
 .mw-campaign-actions a:hover{text-decoration:underline;text-underline-offset:3px}
 .mw-campaign-controls:not([hidden]){display:flex;gap:8px;justify-content:flex-end;margin:0 0 12px}
 .mw-campaign-controls button{width:44px;height:44px;border:1px solid #abbcae;border-radius:50%;background:#f7f8f0;color:#245544;font-size:20px;cursor:pointer}
@@ -200,7 +200,7 @@ main>.hub-heading,main>.rb-hero,.retail-price-page>.retail-heading,main>.baas-in
 .mw-model-copy h1{font:650 clamp(54px,6.5vw,126px)/.96 var(--mw-type);letter-spacing:-.04em;color:#fff;margin:0 0 16px}
 .mw-model-copy .mw-tagline{color:#fff;font-size:clamp(18px,2vw,30px);font-weight:600;line-height:1.17;margin:0 0 10px}
 .mw-model-intro{color:#fff;max-width:37ch;font-size:clamp(14px,1.15vw,18px);line-height:1.55;margin:0 0 22px}
-.mw-model-copy .br-button{background:#edf1e5;border-color:#edf1e5;color:#213d30!important}
+.mw-model-copy .br-button{background:#e7eef5;border-color:#e7eef5;color:#213d30!important}
 .mw-model-copy .br-link{color:#fff;border-color:#e9efdf}
 .mw-model-copy a:focus-visible{outline:2px solid white;outline-offset:4px}
 .mw-model-links{display:flex;flex-wrap:wrap;gap:0 clamp(16px,4vw,48px);padding:0 5vw;border-bottom:1px solid #d9ded1;background:#f4f5ee}

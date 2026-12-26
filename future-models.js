@@ -8,7 +8,7 @@
       trigger = button;
       const image = dialog.querySelector('img');
       image.src = button.dataset.futurePhoto;
-      image.alt = button.querySelector('img').alt;
+      image.alt = button.querySelector('img')?.alt || button.dataset.futureName || 'Wedison';
       dialog.querySelector('h3').textContent = 'Wedison ' + button.dataset.futureName;
       dialog.showModal();
       document.body.classList.add('future-photo-open');

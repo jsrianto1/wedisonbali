@@ -1,0 +1,105 @@
+:root {
+  --lc-ink: #18231e;
+  --lc-stage: #e9ede9;
+  --lc-line: #dce3de;
+  --lc-muted: #42564a;
+  --lc-primary: #18382a;
+}
+html {scroll-padding-top: 100px}
+[id] {scroll-margin-top: 12px}
+.lc-title {text-align: center; max-width: min(720px, calc(100% - 32px)); margin-inline:auto; position:relative; z-index:2}
+.lc-title h1 {margin:0; font-weight:650; font-size:clamp(48px,8vw,110px); line-height:.98; letter-spacing:-.06em; color:var(--lc-ink)}
+.lc-title p {margin:14px auto 20px; max-width:38ch; font-size:clamp(16px,2vw,21px); line-height:1.45; color:var(--lc-muted)}
+.lc-button {display:inline-flex; align-items:center; justify-content:center; background:var(--lc-primary); border:1px solid var(--lc-primary); color:#fff; min-height:46px; padding:10px 22px; border-radius:3px; font-size:15px; font-weight:650; text-decoration:none}
+.lc-button:hover {background:#294e3e; color:#fff}
+.lc-home {background:var(--lc-stage); padding:52px 0 18px; color:var(--lc-ink); overflow:hidden}
+.lc-home h1 {font-size:clamp(42px,6.1vw,86px)}
+.lc-duo {display:grid; grid-template-columns:1fr 1fr; align-items:end; width:min(900px,91%); margin:18px auto 0; gap:26px; isolation:isolate}
+.lc-duo figure,.lc-product-bike {margin:0; position:relative; isolation:isolate}
+.lc-duo img {width:100%; height:clamp(152px,30vw,375px); object-fit:contain; object-position:center bottom; display:block}
+.lc-duo figure::before,.lc-product:not(.lc-tank) .lc-product-bike::before {content:""; position:absolute; bottom:0; left:16%; width:68%; height:12px; border-radius:50%; background:#172b2157; filter:blur(9px); z-index:-1}
+.lc-product {background:var(--lc-stage); color:var(--lc-ink); padding-block:40px 20px; display:block}
+.lc-product-bike {margin:24px auto 0; width:min(760px,calc(100% - 50px))}
+.lc-product-bike img {display:block; width:100%; height:clamp(265px,45vw,506px); object-fit:contain; object-position:bottom center}
+.lc-tank {padding-bottom:0; background:#edf0ec}
+.lc-tank .lc-product-bike {width:min(860px,100%); margin-top:22px}
+.lc-tank .lc-product-bike img {height:clamp(340px,78vw,555px); width:100%; object-fit:contain; object-position:bottom center}
+.lc-lineup,.lc-config,.lc-partners {width:min(1260px,calc(100% - 80px)); margin:auto; padding:68px 0}
+.lc-lineup h2,.lc-config h2,.lc-partners h2 {font-size:clamp(34px,4.5vw,64px); font-weight:630; line-height:1; letter-spacing:-.045em; color:var(--lc-ink); margin:0 0 30px}
+.lc-grid {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px}
+.lc-card {min-width:0; display:block; color:var(--lc-ink); background:#f6f8f6; border:1px solid var(--lc-line); text-decoration:none; border-radius:4px; overflow:hidden}
+.lc-card:hover {border-color:#789588; color:var(--lc-ink)}
+.lc-card:hover .lc-card-info span{text-decoration:underline}
+.lc-card figure {margin:0; background:#ecefeb; aspect-ratio:1.5; padding:14px 16px 8px; overflow:hidden}
+.lc-card figure img {display:block; width:100%; height:100%; object-fit:contain; object-position:bottom center}
+.lc-card.lc-photo-card figure {padding:0}
+.lc-card.lc-photo-card img {object-fit:contain; object-position:center}
+.lc-card-info {padding:17px 18px 18px}
+.lc-card-info h3,.lc-config h3 {margin:0; color:var(--lc-ink); font-size:26px; font-weight:650; line-height:1.18; letter-spacing:-.02em}
+.lc-card-info p,.lc-config p {color:var(--lc-muted); margin:5px 0 14px; font-size:15px}
+.lc-card-info span {color:#214f39; font-weight:600; text-underline-offset:4px}
+.lc-config-grid {display:grid; grid-template-columns:1fr 1fr; gap:18px}
+.lc-config-card {min-width:0; border:1px solid var(--lc-line); background:#f6f8f6; border-radius:4px; overflow:hidden}
+.lc-config-card > img {width:100%; height:clamp(190px,38vw,390px); object-fit:contain; background:var(--lc-stage); display:block}
+.lc-config-card > div {padding:18px}
+.lc-config-card button.br-link {font:inherit; font-weight:620; color:#28543b; background:none; border:0; text-align:left; padding:0; text-decoration:underline; text-underline-offset:3px; cursor:pointer}
+.lc-partners ul {display:grid; grid-template-columns:repeat(5,1fr); margin:0; padding:0; border-block:1px solid var(--lc-line); list-style:none}
+.lc-partners li {min-width:0; color:var(--lc-muted); text-align:center; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; padding:16px 7px; min-height:120px; border-right:1px solid var(--lc-line); font-size:13px}
+.lc-partners li:last-child{border-right:0}
+.lc-partners li img {width:min(126px,90%); height:52px; object-fit:contain}
+.lc-partners li strong {color:var(--lc-ink); font-size:14px}
+.lc-button:focus-visible,.lc-card:focus-visible,.lc-config button:focus-visible {outline:3px solid #317b54; outline-offset:3px}
+.rb-filter-arrow,.mw-expand-arrow {display:none!important}
+.feature-list li::before {content:none!important}
+.bn-bike img[src$="navy-full.webp"] {object-fit:contain}
+.mw-gallery .gallery-view {background:#edf0ec!important}
+@media(max-width:800px){
+ html {scroll-padding-top:80px}
+ .lc-home {padding-top:36px}
+ .lc-product {padding-top:30px}
+ .lc-title h1 {letter-spacing:-.045em}
+ .lc-title p {margin:12px auto 16px}
+ .lc-duo {width:94%; gap:10px; margin-top:20px}
+ .lc-duo img {height:clamp(125px,30vw,240px)}
+ .lc-lineup,.lc-config,.lc-partners {width:calc(100% - 32px); padding-block:45px}
+ .lc-lineup h2,.lc-config h2,.lc-partners h2 {margin-bottom:20px}
+ .lc-grid {grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px}
+ .lc-card figure {padding:8px}
+ .lc-card-info {padding:12px}
+ .lc-card-info h3,.lc-config h3 {font-size:20px}
+ .lc-card-info p,.lc-config p {font-size:13px}
+ .lc-card-info span {font-size:13px}
+ .lc-partners ul {grid-template-columns:repeat(2,1fr)}
+ .lc-partners li {min-height:92px;border-bottom:1px solid var(--lc-line)}
+ .lc-partners li:nth-child(2n) {border-right:0}
+ .lc-partners li:last-child {grid-column:1/-1;border-bottom:0}
+}
+@media(max-width:500px){
+ .lc-config-grid {grid-template-columns:1fr}
+ .lc-config-card > img {height:clamp(250px,88vw,380px)}
+}
+/* Keep depth close to the motorcycle instead of drawing detached floor ovals. */
+.lc-duo figure::before,.lc-product:not(.lc-tank) .lc-product-bike::before { content:none }
+.lc-duo img,.lc-product:not(.lc-tank) .lc-product-bike img { filter:drop-shadow(0 3px 2px #142b2030) }
+/* The support tool stays available without the decorative portrait. */
+.concierge-launcher img,.concierge img[src$="bali-assistant.webp"],img[src$="/bali-assistant.webp"]{display:none!important}
+.concierge-launcher{min-height:42px!important;padding:7px 14px!important}
+/* Tank edition: one uninterrupted floor-to-wall photograph. */
+.lc-tank{height:clamp(660px,calc(100svh - 85px),875px);padding:0;position:relative;overflow:hidden;isolation:isolate;container-type:size;background:linear-gradient(#081810 0%,#081312 64%,#29362f 88%,#202e27 100%)}
+.lc-tank .lc-title{position:relative;padding-top:32px}
+.lc-tank .lc-title h1{color:#fafbf7;font-size:clamp(64px,8vw,100px)}
+.lc-tank .lc-title p{color:#dde8dd}
+.lc-tank .lc-button{background:#f7f8f3;border-color:#f7f8f3;color:#17271e}
+.lc-tank .lc-button:hover{background:#e4eee3;border-color:#e4eee3}
+.lc-tank .lc-button:focus-visible{outline-color:#e7f6df}
+.lc-tank .lc-product-bike{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:clamp(655px,calc((100cqh - 244px)*1.93),1100px);margin:0}
+.lc-tank .lc-product-bike img{width:100%;height:auto;display:block;mask-image:linear-gradient(to right,transparent,#000 21%,#000 79%,transparent),linear-gradient(to bottom,transparent,#000 26%);mask-composite:intersect}
+.lc-card.lc-photo-card img{object-fit:cover;object-position:center 72%}
+.lc-card.lc-photo-card figure{aspect-ratio:1.5}
+.lc-config-card > img{height:auto;aspect-ratio:1.5;object-fit:contain}
+@media(max-width:700px){
+  .lc-tank{height:clamp(560px,155vw,642px)}
+  .lc-tank .lc-title{padding-top:26px}
+  .lc-tank .lc-title h1{font-size:clamp(54px,15vw,80px)}
+  .lc-tank .lc-product-bike{width:166vw}
+}
