@@ -11,3 +11,116 @@
 @media(max-width:370px){.rb-network-atlas .rb-filter-card{padding:13px 9px;gap:6px}.rb-network-atlas .rb-filter-card small{font-size:10px}.rb-network-atlas .rb-filter-card b{font-size:27px}.rb-network-atlas .rb-search{gap:8px}.rb-network-atlas .rb-search label:last-child{width:90px}.rb-network-atlas .rb-station-actions{gap:5px!important}.rb-network-atlas .rb-station-actions a{font-size:10px}.rb-network-atlas .rb-station-actions button{padding-inline:10px}}
 /* Installation and activation are separate milestones. */
 .rb-network-atlas .rb-filters{grid-template-columns:repeat(4,minmax(0,1fr))}.rb-filter-dot.activation_pending,.rb-legend-pending{background:#b96a14;border-color:#b96a14}.rb-filter-dot.installed,.rb-legend-planned{background:#8c95a1;border-color:#8c95a1}.rb-network-atlas .rb-state.is-pending{background:#fff0d6;color:#875014}.rb-network-atlas .rb-state.is-planned{background:#edf0f3;color:#4d5965}.rb-planned-pin{--pin-status:#7d8995}.rb-pending-pin{--pin-status:#c27d20}.rb-network-atlas .rb-station-actions{flex-wrap:wrap}.rb-network-atlas .rb-station-actions>small{flex-basis:100%;font-size:11px;color:#566557}.rb-network-atlas .rb-state{white-space:normal}.rb-network-atlas .rb-map-legend .rb-legend-planned{background:#8c95a1}.rb-network-atlas .rb-map-legend .rb-legend-pending{background:#b96a14}@media(max-width:800px){.rb-network-atlas .rb-filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Full-bleed station photo. Frame the canopy through the bays, not the sky. */
+body.wedison-theme main > .rb-hero {
+ margin:0; gap:0; width:100%; grid-template-columns:minmax(0,1fr) min(54%,780px);
+ background:#eaf1f6;
+}
+body.wedison-theme main > .rb-hero > div {
+ padding:clamp(28px,5vw,72px);
+ padding-left:max(clamp(24px,5vw,88px),calc((100vw - 1340px)/2));
+}
+body.wedison-theme .rb-hero figure {height:auto; min-width:0; aspect-ratio:1.06; background:none}
+body.wedison-theme .rb-hero figure img {
+ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 55%;
+}
+body.wedison-theme .rb-hero figcaption {
+ right:16px; bottom:16px; left:auto; padding:6px 10px; max-width:calc(100% - 32px);
+ color:#fff; background:#102333eb; font-size:11px;
+}
+@media(max-width:900px) {
+ body.wedison-theme main > .rb-hero {grid-template-columns:minmax(0,1fr)}
+ body.wedison-theme main > .rb-hero > div {padding:28px clamp(20px,5vw,48px) 30px}
+}
+
+/* Shared visual language for the Bali map and the station directory. */
+body.wedison-theme .rb-network-atlas {
+ --atlas-green:#087468; --atlas-line:#cddbe4;
+ width:100%; margin:clamp(44px,6vw,78px) 0;
+ background:transparent;
+}
+.rb-network-atlas .rb-dir-heading {margin:0 0 18px;padding-inline:clamp(16px,4vw,64px)}
+.rb-network-atlas .rb-dir-heading h2 {font-size:clamp(30px,4vw,56px);max-width:24ch}
+.rb-network-atlas .rb-filters {gap:8px;margin-bottom:16px;padding-inline:clamp(16px,4vw,64px)}
+.rb-network-atlas .rb-filter-card {
+ min-height:62px; padding:12px 14px; gap:10px; border-radius:8px;
+ background:#fff; border-color:#cddbe4; color:#153346;
+}
+.rb-network-atlas .rb-filter-card > span {display:flex;gap:9px;align-items:center}
+.rb-network-atlas .rb-filter-card b {margin:0;font-size:22px;font-weight:650}
+.rb-network-atlas .rb-filter-card small {font-size:12px;color:#40576a}
+.rb-network-atlas .rb-filter-card[aria-pressed="true"] {
+ background:#e5f4f2; border-color:#087468; box-shadow:inset 0 0 0 1px #087468;
+}
+.rb-network-atlas .rb-filter-card:hover {border-color:#087468;background:#eff8f7}
+.rb-network-atlas .rb-filter-dot {width:8px;height:8px;margin:0;box-shadow:none;border-color:#526b7d}
+.rb-network-atlas .rb-filter-dot.operational {background:#087468;border-color:#087468}
+.rb-network-atlas .rb-filter-dot.activation_pending {border-color:#b96a14}
+.rb-network-atlas .rb-filter-dot.installed {border-color:#8c95a1}
+.rb-network-atlas .rb-locator {
+ grid-template-columns:minmax(0,1.85fr) minmax(300px,1fr); border-radius:0; border-inline:0;
+ background:#fff; box-shadow:0 10px 24px #1933490d;
+}
+.rb-network-atlas .rb-map-bar {
+ min-height:68px; padding:12px 20px; background:#102333; color:#f4f9fc; border-bottom:0;
+}
+.rb-network-atlas .rb-map-bar small {color:#afd3d8;font-size:10px}
+.rb-network-atlas .rb-map-bar b {font-size:20px;color:#fff}
+.rb-network-atlas .rb-map-bar button {
+ color:#fff; background:#20384b; border-color:#698598; padding:9px 14px; border-radius:7px;min-height:42px;
+}
+.rb-network-atlas .rb-map-bar button:hover {background:#315367}
+.rb-network-atlas .rb-map-canvas {flex-direction:column;min-height:0}
+.rb-network-atlas #rb-map {flex:1;min-height:500px;background:#e0edf3}
+.rb-network-atlas .leaflet-tile-pane {
+ filter:grayscale(.93) brightness(1.075) contrast(.96) sepia(.16) hue-rotate(149deg) saturate(1.33);
+}
+.rb-network-atlas .leaflet-control-zoom {border-radius:7px;border-color:#c4d4df}
+.rb-network-atlas .leaflet-control-zoom a {background:#fff;color:#163548;width:39px;height:39px;line-height:39px}
+.rb-network-atlas .leaflet-control-attribution {background:#f8fbfee8;color:#354f62;line-height:1.65}
+.rb-network-atlas .rb-map-legend {
+ position:static; padding:12px 16px; gap:8px 16px; max-width:none; border:0;
+ border-top:1px solid var(--atlas-line); border-radius:0; box-shadow:none; background:#fff;color:#243e50;
+}
+.rb-network-atlas .rb-map-legend .rb-legend-active{background:#087468}
+.rb-network-atlas .rb-brand-pin {--pin-status:#087468}
+.rb-network-atlas .rb-planned-pin {--pin-status:#657889}
+.rb-network-atlas .rb-pending-pin {--pin-status:#a6621b}
+.rb-network-atlas .rb-pin-face {border-width:2px;background:#fff}
+.rb-network-atlas .rb-cluster {border-color:#087468;background:#fff;color:#0c514a;font-weight:700;box-shadow:0 2px 8px #10233328}
+.rb-network-atlas .rb-cluster-planned {border-color:#657889;color:#405567}
+.rb-network-atlas .rb-cluster > i {display:none}
+.rb-network-atlas .rb-list {background:#fff}
+.rb-network-atlas .rb-search {padding:16px 16px 10px;gap:8px;flex-wrap:nowrap}
+.rb-network-atlas .rb-search label:first-child {flex:1}
+.rb-network-atlas .rb-search label:last-child {width:96px}
+.rb-network-atlas .rb-search label {color:#29485a;font-size:12px}
+.rb-network-atlas .rb-search input,.rb-network-atlas .rb-search select {border-color:#c6d6e2;border-radius:7px;background:#f4f8fb}
+.rb-network-atlas #rb-count {margin:0 16px 12px;color:#496375}
+.rb-network-atlas .rb-results {height:505px;padding:0 16px;scrollbar-color:#9db5c5 #eff5f8}
+.rb-network-atlas .rb-station {padding:16px 0;border-color:#dae5ed}
+.rb-network-atlas .rb-station address,.rb-network-atlas .rb-capacity,.rb-network-atlas .rb-city {color:#486376}
+.rb-network-atlas .rb-station-actions button {min-height:40px;border-radius:6px;border-color:#c6d6e2}
+.rb-network-atlas .rb-station-actions button:first-child {background:#e2f0ef;color:#114b47}
+.rb-network-atlas .rb-picked {background:#f2f8fa}
+.rb-network-atlas .rb-verification,.rb-network-atlas .rb-sources {margin-inline:clamp(16px,4vw,64px)}
+.rb-network-atlas .rb-verification,.rb-network-atlas .rb-sources a {color:#486376}
+@media(max-width:850px) {
+ .rb-network-atlas .rb-locator {grid-template-columns:minmax(0,1fr)}
+ .rb-network-atlas .rb-list {border-left:0;border-top:1px solid var(--atlas-line)}
+ .rb-network-atlas #rb-map {min-height:410px}
+ .rb-network-atlas .rb-results {height:340px}
+}
+@media(max-width:520px) {
+ .rb-network-atlas .rb-dir-heading {margin-bottom:16px}
+ .rb-network-atlas .rb-filter-card {align-items:center;padding:9px;gap:7px;min-height:58px}
+ .rb-network-atlas .rb-filter-card > span {gap:6px}
+ .rb-network-atlas .rb-filter-card b {font-size:19px}
+ .rb-network-atlas .rb-filter-card small {font-size:11px}
+ .rb-network-atlas .rb-map-bar {min-height:60px;padding:10px 12px}
+ .rb-network-atlas .rb-map-bar b {font-size:17px}
+ .rb-network-atlas .rb-map-bar button {padding:8px 10px;min-height:40px}
+ .rb-network-atlas #rb-map {min-height:345px}
+ .rb-network-atlas .rb-map-legend {padding:10px 12px;gap:8px 12px}
+}
