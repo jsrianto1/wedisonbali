@@ -553,15 +553,18 @@ body .download-badges > a[href] {
  height:var(--badge-h); width:calc(var(--badge-h) * 3); border-radius:6px;
 }
 body .download-badges > a[href]:first-child {width:calc(var(--badge-h) * 3.36)}
-body .download-badges > a[href] img {
+body .download-badges > a[href] img,
+body .footer-app .download-badges > a[href] img {
  position:absolute; display:block; top:50%; left:50%;
  transform:translate(-50%,-50%); height:var(--badge-h); width:auto;
  max-width:none; max-height:none; margin:0;
 }
-body .download-badges > a[href] img[src$="google-play-en.png"] {
+body .download-badges > a[href] img[src$="google-play-en.png"],
+body .footer-app .download-badges > a[href] img[src$="google-play-en.png"] {
  height:calc(var(--badge-h) * 250 / 168);
 }
-body .download-badges > a[href] img[src$="google-play-id.png"] {
+body .download-badges > a[href] img[src$="google-play-id.png"],
+body .footer-app .download-badges > a[href] img[src$="google-play-id.png"] {
  height:calc(var(--badge-h) * 250 / 192);
 }
 body .download-badges > a[href]:focus-visible {outline:2px solid currentColor; outline-offset:3px}
