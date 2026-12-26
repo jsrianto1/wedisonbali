@@ -12,10 +12,6 @@
     animation.finished.catch(() => {}).finally(() => animations.delete(animation));
     return animation;
   }
-  const progress = document.createElement('div');
-  progress.className = 'scroll-progress';
-  progress.setAttribute('aria-hidden', 'true');
-  document.body.append(progress);
   const sentinel = document.createElement('span');
   sentinel.className = 'header-sentinel';
   sentinel.setAttribute('aria-hidden','true');

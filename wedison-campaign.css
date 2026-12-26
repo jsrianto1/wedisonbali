@@ -39,17 +39,59 @@
 .lc-lineup .lc-card figure{background:#edf2f6}
 .lc-lineup .wo-tank-card figure{padding:7px 15px}
 .lc-lineup .wo-tank-card figure img{object-fit:contain;object-position:50% 93%}
-.wo-tablist{display:flex;gap:28px;border-bottom:1px solid var(--wb-border);margin-top:22px}
-.wo-tablist button{
+.cp-engineering .wo-tablist{display:flex;gap:28px;border-bottom:1px solid var(--wb-border);margin-top:22px}
+.cp-engineering .wo-tablist button{
  background:none;border:0;border-bottom:3px solid transparent;border-radius:0;
  color:var(--wb-muted);font:inherit;font-weight:590;padding:10px 1px;cursor:pointer;
 }
-.wo-tablist button[aria-selected="true"]{color:#123842;border-bottom-color:#126d68}
-.wo-tablist button:focus-visible{outline:3px solid #1a7373;outline-offset:3px}
-.rb-benefits .wo-benefit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:1080px;margin:24px 0;border-top:0}
-.rb-benefits .wo-benefit-grid[hidden]{display:none!important}
-.bali-motion-edition .rb-benefits .wo-benefit-grid>a:nth-child(n){padding:0 0 17px!important;border:0}
-.bali-motion-edition .rb-benefits .wo-benefit-grid figure{aspect-ratio:1.55!important}
+.cp-engineering .wo-tablist button[aria-selected="true"]{color:#123842;border-bottom-color:#126d68}
+.cp-engineering .wo-tablist button:focus-visible{outline:3px solid #1a7373;outline-offset:3px}
+/* Homepage ownership guide: one feature and three related links, no tab state. */
+.bali-motion-edition .rb-benefits.wo-ownership{
+ max-width:1280px;margin:clamp(48px,6vw,88px) auto;padding-inline:clamp(20px,4vw,48px);
+ background:none;
+}
+.bali-motion-edition .wo-ownership h2{
+ margin:0 0 clamp(24px,3vw,36px);font-size:clamp(32px,5vw,56px);text-wrap:balance;
+}
+.wo-ownership-grid{display:grid;grid-template-columns:minmax(0,1.07fr) minmax(0,1fr);gap:clamp(32px,4vw,64px)}
+.wo-ownership-links{display:grid;grid-template-rows:repeat(3,1fr);border-block:1px solid var(--wb-border)}
+.wo-ownership-grid a{color:var(--wb-ink);text-decoration:none;min-width:0}
+.wo-ownership-grid h3{font:550 clamp(18px,2.4vw,25px)/1.15 var(--body);margin:0;text-wrap:balance}
+.wo-ownership-grid p{font-size:clamp(14px,1.45vw,16px);line-height:1.55;color:var(--wb-muted);margin:6px 0 0}
+.wo-ownership-grid a:is(:hover,:focus-visible) h3{text-decoration:underline;text-underline-offset:4px;color:var(--wb-teal)}
+.wo-ownership-grid figure{margin:0;border-radius:10px;overflow:hidden;background:var(--wb-ice)}
+.wo-ownership-grid img{display:block;width:100%;height:100%;object-fit:cover}
+.wo-ownership-feature{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 16px;align-content:start;align-items:center}
+.wo-ownership-feature figure{grid-column:1/-1;aspect-ratio:10/9}
+.wo-ownership-feature img{object-position:center 49%}
+.wo-ownership-feature h3{font-size:clamp(24px,3vw,32px)}
+.wo-ownership-link{display:grid;grid-template-columns:clamp(90px,12vw,164px) minmax(0,1fr) auto;align-items:center;gap:clamp(12px,2vw,24px);padding-block:18px}
+.wo-ownership-link+.wo-ownership-link{border-top:1px solid var(--wb-border)}
+.wo-ownership-link figure{aspect-ratio:4/3}
+.wo-ownership-link img[src*="experience-center"]{object-position:center 43%}
+.wo-ownership-link img[src*="rider-battery"]{object-position:center 66%}
+.wo-ownership-arrow{color:var(--wb-teal);font-size:22px;line-height:1;padding-inline-end:4px}
+.bali-motion-edition .wo-ownership .rb-rental{
+ display:flex;justify-content:space-between;align-items:center;gap:16px 32px;
+ margin:36px 0 0;padding:24px 0;border-block:1px solid var(--wb-border);border-radius:0;background:none;
+}
+.wo-ownership .rb-rental>div{display:grid;grid-template-columns:clamp(94px,10vw,138px) 1fr;align-items:center;column-gap:24px}
+.wo-ownership .rb-rental img{grid-row:span 2}
+.bali-motion-edition .wo-ownership .rb-rental h3{margin:0 0 4px}
+.wo-ownership .rb-rental a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;font-weight:600;text-decoration:none;text-align:center}
+.wo-ownership .rb-rental a:hover{text-decoration:underline;text-underline-offset:.2em}
+.wo-ownership>.rb-link{margin-top:8px}
+@media(max-width:760px){
+ .wo-ownership-grid{grid-template-columns:minmax(0,1fr);gap:24px}
+ .wo-ownership-link{min-height:104px;padding-block:14px}
+ .bali-motion-edition .wo-ownership .rb-rental{margin-top:24px;flex-wrap:wrap;align-items:flex-start}
+ .wo-ownership .rb-rental>div{column-gap:14px}
+}
+@media(max-width:400px){
+ .wo-ownership .rb-rental>div{grid-template-columns:1fr}
+ .wo-ownership .rb-rental img{grid-row:auto;width:100px;margin-bottom:10px}
+}
 footer.ownership-footer.wo-footer{background:var(--wb-night)!important;color:#d0e0ed!important;border-top:1px solid #344d62;padding-top:44px}
 .wo-footer .footer-intro{border-color:#344d62;gap:30px}
 .wo-footer .footer-intro .brand img{filter:brightness(0) invert(1)!important;mix-blend-mode:normal}
@@ -165,8 +207,6 @@ footer.ownership-footer.wo-footer{background:var(--wb-night)!important;color:#d0
  aspect-ratio:921/264;
  mix-blend-mode:normal;
 }
-.bali-motion-edition #wo-daily.wo-benefit-grid figure{aspect-ratio:4/3!important}
-.bali-motion-edition #wo-daily .wb-savings-card figure img,
 .wb-charging-choices .mw-charge-grid img[src*="home-charger-full"]{
  object-fit:contain!important;object-position:center;transform:none!important;
  background:#526675;
@@ -200,9 +240,6 @@ footer.ownership-footer.wo-footer{background:var(--wb-night)!important;color:#d0
  .wb-station-connector figure:nth-child(2){width:min(100%,280px)}
 }
 
-@media(max-width:580px){
- .rb-benefits #wo-daily.wo-benefit-grid{grid-template-columns:minmax(0,1fr)}
-}
 /* December product campaign: one continuous, full-bleed Tank photograph. */
 .wo-campaign.cp-tank-stage:is(.lc-home,.lc-tank){
  height:clamp(570px,calc(100svh - 76px),1120px);
@@ -781,41 +818,53 @@ body.wedison-theme[data-model-world] #pilihan details.baas-product-option {margi
 body.wedison-theme[data-model-world] #pilihan details.baas-product-option>summary {cursor:pointer;color:#124654;font-weight:650}
 body.wedison-theme[data-model-world] #pilihan .product-summary>p:not([class]) {font-size:13px}
 
-/* Purpose editorial and authentic Experience Center frontage. */
-body.wedison-theme .wedison-purpose {
- margin-top:clamp(56px,8vw,112px);padding-top:clamp(24px,3vw,42px);border-top:1px solid #cddce6;
- scroll-margin-top:98px;color:#142d42;
+/* The company vision leads About; the concept image is visibly disclosed. */
+body.wedison-theme .ownership-page.about-purpose-page{
+ max-width:1552px;padding-inline:clamp(20px,4vw,56px);
 }
-body.wedison-theme .wedison-purpose :is(h2,h3,h4,p,figure) {margin:0}
-body.wedison-theme .purpose-heading {max-width:770px;margin-bottom:clamp(23px,4vw,36px)}
-body.wedison-theme .purpose-heading h2 {
- font-size:clamp(32px,4.35vw,57px);line-height:1.05;letter-spacing:-.045em;margin-bottom:12px;
+body.wedison-theme .wedison-purpose {scroll-margin-top:98px;color:var(--wb-ink)}
+body.wedison-theme .wedison-purpose :is(h1,h2,h3,p,figure) {margin:0}
+body.wedison-theme .purpose-heading {
+ display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.85fr);gap:20px clamp(32px,7vw,112px);
+ align-items:end;margin-bottom:clamp(24px,3.4vw,44px);
 }
-body.wedison-theme .wedison-purpose p {font-size:clamp(15px,1.4vw,17px);line-height:1.65;color:#40596c}
-body.wedison-theme .purpose-vision {
- display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);min-height:350px;
- background:#102635;border-radius:12px;overflow:hidden;align-items:stretch;
+body.wedison-theme .purpose-heading h1 {
+ font-size:clamp(36px,5.8vw,86px);line-height:1;letter-spacing:-.047em;max-width:18ch;
 }
-body.wedison-theme .purpose-statement {
- align-self:center;padding:clamp(24px,4.5vw,58px);
-}
-body.wedison-theme .purpose-statement h3 {
- max-width:15ch;font-size:clamp(30px,3.65vw,52px);line-height:1.08;letter-spacing:-.045em;color:#f6fcff;
-}
-body.wedison-theme .purpose-statement p {margin-top:18px;color:#e1edf2;max-width:54ch}
-body.wedison-theme .purpose-photo {position:relative;min-width:0;min-height:100%;background:#142d42}
+body.wedison-theme .wedison-purpose p {font-size:clamp(15px,1.4vw,17px);line-height:1.65;color:var(--wb-muted)}
+body.wedison-theme .purpose-heading p {max-width:56ch}
 body.wedison-theme .purpose-photo img {
- display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%;
+ display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;object-position:center 54%;border-radius:12px;
 }
 body.wedison-theme .purpose-photo figcaption {
- position:absolute;inset:auto 12px 12px auto;max-width:calc(100% - 24px);padding:6px 10px;
- border-radius:4px;background:#0d2335ed;color:#fff;font-size:11px;line-height:1.4;
+ display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 20px;padding:0 0 12px;
+ color:var(--wb-muted);font-size:13px;line-height:1.5;
+}
+body.wedison-theme .purpose-photo figcaption strong {color:var(--wb-ink);font-weight:600}
+body.wedison-theme .purpose-vision {
+ margin-top:clamp(24px,4vw,52px);padding:clamp(22px,4vw,54px);
+ background:#102635;border-radius:12px;
+}
+body.wedison-theme .purpose-statement {
+ display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:20px clamp(24px,5vw,72px);
+}
+body.wedison-theme .purpose-statement h2 {
+ max-width:23ch;font-size:clamp(27px,3.6vw,49px);line-height:1.07;letter-spacing:-.04em;color:#f6fcff;
+}
+body.wedison-theme .purpose-statement p {color:#e1edf2;max-width:62ch}
+body.wedison-theme .about-local{
+ max-width:1088px;margin:clamp(44px,8vw,104px) auto 0;padding-top:clamp(24px,4.5vw,58px);
+ border-top:1px solid var(--wb-border);
+}
+body.wedison-theme .about-local .hub-heading {background:transparent}
+body.wedison-theme .about-local .hub-heading h2 {
+ font-size:clamp(29px,4vw,48px);line-height:1.12;margin:0 0 12px;
 }
 body.wedison-theme .purpose-mission {
  margin-top:clamp(42px,6.8vw,76px);display:grid;
  grid-template-columns:minmax(0,.66fr) minmax(0,1.65fr);gap:clamp(22px,4.6vw,64px);align-items:start;
 }
-body.wedison-theme .purpose-mission h3,body.wedison-theme .purpose-join h3 {
+body.wedison-theme .purpose-mission h2,body.wedison-theme .purpose-join h2 {
  font-size:clamp(26px,3.3vw,40px);letter-spacing:-.042em;line-height:1.1;margin-bottom:12px;color:#142d42;
 }
 body.wedison-theme .purpose-text-link {
@@ -825,7 +874,7 @@ body.wedison-theme .purpose-commitments {border-top:1px solid #cddce6}
 body.wedison-theme .purpose-commitments article {
  padding:clamp(16px,2.1vw,25px) 0;border-bottom:1px solid #cddce6;
 }
-body.wedison-theme .purpose-commitments h4 {
+body.wedison-theme .purpose-commitments h3 {
  font-size:clamp(19px,2.25vw,25px);font-weight:700;line-height:1.25;letter-spacing:-.026em;margin-bottom:6px;
 }
 body.wedison-theme .purpose-join {
@@ -845,8 +894,8 @@ body.wedison-theme .purpose-actions>a.purpose-secondary {background:#fff;color:#
 body.wedison-theme .purpose-actions>a:hover {text-decoration:underline;text-underline-offset:.2em}
 body.wedison-theme .purpose-actions>a:focus-visible {outline:2px solid #145759;outline-offset:3px}
 @media(max-width:720px) {
- body.wedison-theme :is(.purpose-vision,.purpose-mission) {grid-template-columns:minmax(0,1fr)}
- body.wedison-theme .purpose-photo {min-height:0;aspect-ratio:1.05}
+ body.wedison-theme :is(.purpose-heading,.purpose-statement,.purpose-mission) {grid-template-columns:minmax(0,1fr)}
+ body.wedison-theme .purpose-photo img {aspect-ratio:4/3}
 }
 body.wedison-theme .center-layout>img.experience-real-photo {
  width:100%;height:auto;aspect-ratio:1.04;object-fit:cover;object-position:center 56%;display:block;

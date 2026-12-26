@@ -4,10 +4,6 @@
   const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
   const footer = document.querySelector('.site-footer');
   const header = document.querySelector('.site-header');
-  const progress = document.createElement('div');
-  progress.className = 'scroll-progress';
-  progress.setAttribute('aria-hidden', 'true');
-  document.body.append(progress);
 
   // Content is visible by default, including when scripting or observers fail.
   const candidates = document.querySelectorAll('.island-hero-copy > :not(.island-hero-index), .hero-frame, .island-product-heading, .section-heading, .product-card, .feature-panel, .charging-copy, .charging-photo, .network-teaser, .bali-network-banner, .app-story, .showroom-info, .booking-copy, .booking-form, .network-directory > .section-heading');
@@ -33,8 +29,6 @@
     pending = false;
     header?.classList.toggle('has-scrolled', scrollY > 16);
     if (reduced.matches) return;
-    const length = document.documentElement.scrollHeight - innerHeight;
-    progress.style.transform = `scaleX(${length > 0 ? Math.min(1, Math.max(0, scrollY / length)) : 0})`;
     if (coast) {
       const rect = coast.getBoundingClientRect();
       if (rect.top < innerHeight && rect.bottom > 0) {
