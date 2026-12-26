@@ -4,8 +4,10 @@
   if(!wrap)return;
   const en=document.documentElement.lang==='en', reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const cards=[...wrap.querySelectorAll('.rb-station')], input=wrap.querySelector('#rb-search'), area=wrap.querySelector('#rb-area');
-  const filters=[...wrap.querySelectorAll('[data-rb-filter]')], markers=new Map(), results=wrap.querySelector('.rb-results');
-  let status='',map,layer,selected;
+  const views=[...wrap.querySelectorAll('[data-rb-view]')], status=wrap.querySelector('[data-rb-status]');
+  const locate=wrap.querySelector('[data-rb-locate]'), locationNote=wrap.querySelector('[data-rb-location-note]');
+  const markers=new Map(), results=wrap.querySelector('.rb-results');
+  let view='network',map,layer,selected;
   const dialog=wrap.querySelector('#rb-google-dialog');let trigger;
   cards.forEach(card=>card.querySelector('[data-rb-google]').addEventListener('click',event=>{
     trigger=event.currentTarget;
@@ -36,17 +38,58 @@
       ['h3','.rb-state','address','a'].forEach(selector=>popup.append(card.querySelector(selector).cloneNode(true)));
       marker.bindPopup(popup,{maxWidth:260});marker.on('click',()=>pick(card,true));markers.set(card,marker);
       if(card.dataset.status==='activation_pending')marker.options.icon.options.className+=' rb-pending-pin';
-      card.querySelector('[data-rb-pin]').addEventListener('click',()=>{
-        map.setView(point,16,{animate:false});render();marker.openPopup();pick(card);
-        if(innerWidth<=800)wrap.querySelector('.rb-map-shell').scrollIntoView({block:'start',behavior:'auto'});
-      });
+      card.querySelector('[data-rb-pin]').addEventListener('click',()=>showOnMap(card));
     });
     map.on('zoomend',render);
   }else{
-    wrap.querySelector('.rb-map-shell').hidden=true;
+    wrap.querySelector('.rb-map-canvas').hidden=true;
+    wrap.querySelector('.rb-map-legend').hidden=true;
+    locate.hidden=true;
+    wrap.querySelector('[data-rb-fit]').hidden=true;
     cards.forEach(c=>{const b=c.querySelector('[data-rb-pin]');if(b)b.hidden=true;});
   }
   function visibleCards(){return cards.filter(c=>!c.hidden);}
+  function showOnMap(card){
+    const marker=markers.get(card);
+    if(!map||!marker)return;
+    map.setView(marker.getLatLng(),16,{animate:false});render();marker.openPopup();pick(card);
+    if(innerWidth<=900)wrap.querySelector('.rb-map-shell').scrollIntoView({block:'start',behavior:'auto'});
+  }
+  function sayLocation(message){
+    locationNote.textContent=message;
+    locationNote.hidden=!message;
+  }
+  locate.addEventListener('click',()=>{
+    const choices=visibleCards().filter(c=>markers.has(c));
+    if(!choices.length){
+      sayLocation(en?'No mapped locations match your filters.':'Tidak ada titik peta yang cocok dengan filter.');
+      return;
+    }
+    if(!navigator.geolocation){
+      sayLocation(en?'Location is unavailable. Search by name or postcode instead.':'Lokasi tidak tersedia. Coba cari nama atau kode pos.');
+      return;
+    }
+    locate.disabled=true;
+    sayLocation(en?'Waiting for your location…':'Menunggu lokasi kamu…');
+    navigator.geolocation.getCurrentPosition(({coords})=>{
+      locate.disabled=false;
+      const matches=visibleCards().filter(c=>markers.has(c));
+      if(!matches.length){sayLocation('');return;}
+      // Compare distances in memory; send only a public station coordinate to the map.
+      const rad=Math.PI/180, lat=coords.latitude*rad;
+      const score=c=>{
+        const point=markers.get(c).getLatLng();
+        return Math.sin((point.lat*rad-lat)/2)**2+
+          Math.cos(lat)*Math.cos(point.lat*rad)*Math.sin((point.lng-coords.longitude)*rad/2)**2;
+      };
+      const nearest=matches.reduce((a,b)=>score(a)<=score(b)?a:b);
+      showOnMap(nearest);
+      sayLocation((en?'Closest mapped result: ':'Titik terdekat di hasil pencarian: ')+nearest.querySelector('h3').textContent);
+    },()=>{
+      locate.disabled=false;
+      sayLocation(en?'Location was not available. You can still search by name or postcode.':'Lokasi belum bisa diakses. Kamu masih bisa mencari dengan nama atau kode pos.');
+    },{timeout:8000,maximumAge:0});
+  });
   function render(){
     if(!map)return;
     layer.clearLayers();
@@ -65,15 +108,21 @@
   function fit(){if(!map)return;const points=visibleCards().filter(c=>markers.has(c)).map(c=>markers.get(c).getLatLng());if(points.length)map.fitBounds(L.latLngBounds(points),{padding:[42,42],maxZoom:14,animate:false});render();}
   function draw(){
     const q=input.value.trim().toLowerCase();let count=0;selected=undefined;
-    map?.closePopup();
-    cards.forEach(card=>{const show=(!status||card.dataset.status===status)&&(!area.value||card.dataset.city===area.value)&&card.textContent.toLowerCase().includes(q);card.hidden=!show;card.classList.remove('rb-picked');if(show)count++;});
-    filters.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.rbFilter===status)));
+    map?.closePopup();sayLocation('');
+    cards.forEach(card=>{const show=(view==='network'||card.dataset.id==='ST0097')&&(!status.value||card.dataset.status===status.value)&&(!area.value||card.dataset.city===area.value)&&card.textContent.toLowerCase().includes(q);card.hidden=!show;card.classList.remove('rb-picked');if(show)count++;});
+    views.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.rbView===view)));
+    status.disabled=view==='showroom';
     wrap.querySelector('#rb-count').textContent=count+' '+(en?(count===1?'location shown':'locations shown'):'lokasi ditampilkan');
     wrap.querySelector('#rb-empty').hidden=count!==0;fit();
   }
-  filters.forEach(button=>button.addEventListener('click',()=>{status=button.dataset.rbFilter;draw();}));
-  input.addEventListener('input',draw);area.addEventListener('change',draw);
+  function resetInputs(){status.value='';input.value='';area.value='';}
+  views.forEach(button=>button.addEventListener('click',()=>{
+    if(view===button.dataset.rbView)return;
+    view=button.dataset.rbView;resetInputs();draw();
+  }));
+  input.addEventListener('input',draw);
+  [area,status].forEach(select=>select.addEventListener('change',draw));
   wrap.querySelector('[data-rb-fit]').addEventListener('click',fit);
-  wrap.querySelector('[data-rb-reset]').addEventListener('click',()=>{status='';input.value='';area.value='';draw();input.focus();});
+  wrap.querySelector('[data-rb-reset]').addEventListener('click',()=>{view='network';resetInputs();draw();input.focus();});
   draw();
 })();

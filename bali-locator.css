@@ -124,3 +124,85 @@ body.wedison-theme .rb-network-atlas {
  .rb-network-atlas #rb-map {min-height:345px}
  .rb-network-atlas .rb-map-legend {padding:10px 12px;gap:8px 12px}
 }
+
+/* Map-first station finder, with filters over the map on wide screens. */
+body.wedison-theme .rb-network-atlas .rb-dir-heading {
+ display:block;text-align:center;margin-bottom:clamp(20px,4vw,34px);padding-inline:18px;
+}
+body.wedison-theme .rb-network-atlas .rb-dir-heading h2 {
+ margin:0 auto;color:#142d42;font-size:clamp(28px,3.6vw,50px);font-weight:650;letter-spacing:-.035em;
+}
+body.wedison-theme .rb-network-atlas .rb-locator {
+ display:block;background:transparent;box-shadow:none;border:0;overflow:visible;
+}
+.rb-network-atlas .rb-map-shell {position:relative;display:flex;scroll-margin-top:88px}
+.rb-network-atlas .rb-map-canvas {display:block;flex:none}
+.rb-network-atlas .rb-map-canvas,.rb-network-atlas #rb-map {
+ height:clamp(520px,45vw,670px);min-height:0;background:#e2ecee;
+}
+.rb-network-atlas .leaflet-tile-pane {filter:saturate(.72) brightness(1.03) contrast(.98)}
+.rb-network-atlas #rb-map::before,.rb-network-atlas #rb-map::after {
+ content:"";position:absolute;z-index:410;pointer-events:none;left:0;right:0;height:24px;
+}
+.rb-network-atlas #rb-map::before {top:0;background:linear-gradient(#f7fafbe6,#f7fafb00)}
+.rb-network-atlas #rb-map::after {bottom:0;background:linear-gradient(#f7fafb00,#f7fafbe6)}
+.rb-network-atlas .rb-atlas-panel {
+ position:absolute;top:24px;right:clamp(24px,7vw,124px);z-index:510;
+ display:grid;gap:12px;width:min(390px,35vw);padding:16px;background:#fff;color:#173649;
+ border:1px solid #c6d7dd;border-radius:12px;box-shadow:0 12px 28px #172d411f;
+}
+.rb-network-atlas .rb-atlas-panel-top {display:flex;align-items:center;justify-content:space-between;gap:10px}
+.rb-network-atlas .rb-atlas-panel-top h3 {margin:0;color:#142d42;font-size:18px;line-height:1.25;font-weight:650}
+.rb-network-atlas .rb-atlas-panel :is(input,select) {
+ width:100%;min-width:0;min-height:42px;padding:8px 10px;
+ background:#f5f8fa;color:#173649;border:1px solid #c6d7dd;border-radius:6px;font:inherit;font-size:14px;
+}
+.rb-network-atlas .rb-atlas-panel label {
+ display:grid;gap:5px;min-width:0;font-size:12px;line-height:1.4;font-weight:600;color:#40596b;
+}
+.rb-network-atlas .rb-atlas-selects {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.rb-network-atlas .rb-atlas-panel button {
+ min-height:42px;padding:8px 10px;border:1px solid #c6d7dd;border-radius:6px;
+ background:#fff;color:#173649;font:inherit;font-size:13px;font-weight:600;cursor:pointer;
+}
+.rb-network-atlas .rb-atlas-panel :is(button:hover,button:focus-visible) {border-color:#0c6869}
+.rb-network-atlas .rb-atlas-panel button:disabled {cursor:wait;opacity:.65}
+.rb-network-atlas .rb-atlas-filters {
+ display:grid;grid-template-columns:1.25fr 1fr;gap:4px;padding:3px;border:1px solid #c6d7dd;border-radius:7px;
+}
+.rb-network-atlas .rb-atlas-filters button {min-height:38px;border-color:transparent}
+.rb-network-atlas .rb-atlas-filters button[aria-pressed=true] {
+ background:#102c3c;color:#fff;border-color:#102c3c;
+}
+.rb-network-atlas .rb-atlas-panel [data-rb-fit] {min-height:32px;border:0;padding:4px 0;color:#096866;text-decoration:underline;text-underline-offset:.22em}
+.rb-network-atlas .rb-location-note {margin:0;color:#40596b;font-size:12px;line-height:1.45}
+.rb-network-atlas .rb-map-legend {
+ justify-content:center;border-bottom:1px solid #dae5ea;background:#fff;color:#304e5d;
+}
+.rb-network-atlas .rb-list {
+ width:min(1240px,calc(100% - 2 * clamp(16px,4vw,48px)));margin:24px auto 0;
+ background:transparent;border:0;
+}
+.rb-network-atlas .rb-atlas-list-title {margin:0 0 5px;font-size:24px;color:#142d42}
+.rb-network-atlas #rb-count {margin:0 0 14px;color:#456273}
+.rb-network-atlas .rb-results {
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;
+ padding:0 2px 2px 0;height:auto;max-height:430px;
+}
+.rb-network-atlas .rb-station {
+ min-width:0;padding:14px;border:1px solid #d4e2ea;border-radius:8px;background:#fff;
+}
+.rb-network-atlas .rb-station.rb-picked {border-color:#087468;background:#f2f9f8}
+.rb-network-atlas #rb-empty {grid-column:1/-1}
+@media(max-width:980px) {
+ .rb-network-atlas .rb-atlas-panel {
+  position:static;width:min(600px,calc(100% - 32px));margin:0 auto 16px;box-shadow:none;z-index:auto;
+ }
+ .rb-network-atlas .rb-map-canvas,.rb-network-atlas #rb-map {height:405px}
+ .rb-network-atlas .rb-results {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px) {
+ .rb-network-atlas .rb-map-canvas,.rb-network-atlas #rb-map {height:355px}
+ .rb-network-atlas .rb-results {grid-template-columns:minmax(0,1fr);max-height:385px}
+ .rb-network-atlas .rb-map-legend {justify-content:flex-start}
+}
