@@ -38,6 +38,9 @@
     function setModel(){
       const model=models[modelInput.value];
       el('range').value=model.range;
+      const stationFee=modelInput.value==='bees'?null:(modelInput.value==='edpower'?27000:16500);
+      out('supercharge-session',stationFee===null?(en?'Not available for Bees':'Tidak tersedia untuk Bees'):money(stationFee));
+
       const bike=document.querySelector('[data-savings-bike]');
       if(bike){bike.src=model.img;bike.alt='Wedison '+model.name}
       out('basis',model.kwh.toLocaleString(en?'en-GB':'id-ID')+' kWh · '+model.range+' km '+(en?'at':'pada')+' '+model.speed+' km/h');
@@ -60,7 +63,7 @@
         const r=calculate(v); error.hidden=true;
         animateTotal(Math.abs(r.saving));out('annual',money(Math.abs(r.annual))+(r.saving<0?(en?' higher':' lebih mahal'):(en?' lower':' lebih hemat')));
         const equal=Math.abs(r.saving)<.5;
-        out('percent',equal?(en?'No estimated difference':'Tidak ada selisih estimasi'):Math.round(Math.abs(r.saving)/r.petrol*100)+'% '+(r.saving>=0?(en?'lower than Pertamax':'lebih rendah dari Pertamax'):(en?'higher than Pertamax':'lebih tinggi dari Pertamax')));
+        out('percent',equal?(en?'No estimated difference':'Tidak ada selisih estimasi'):Math.round(Math.abs(r.saving)/r.petrol*100)+'% '+(r.saving>=0?(en?'lower than RON 92 petrol':'lebih rendah dari bensin RON 92'):(en?'higher than RON 92 petrol':'lebih tinggi dari bensin RON 92')));
         panel.querySelector('.savings-result').classList.toggle('is-costlier',r.saving<0);
         document.querySelectorAll('[data-distance-display],[data-savings-distance]').forEach(s=>s.textContent=v.distance);
         out('verdict',equal?(en?'Estimated monthly costs are the same.':'Estimasi biaya bulanan sama.'):r.saving>=0?(en?'Estimated lower monthly cost with Wedison.':'Estimasi biaya bulanan lebih hemat dengan Wedison.'):(en?'Wedison costs more with these settings.':'Biaya Wedison lebih tinggi dengan pengaturan ini.'));
