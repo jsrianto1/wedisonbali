@@ -405,11 +405,24 @@ footer.ownership-footer.wo-footer{background:var(--wb-night)!important;color:#d0
  .wo-campaign.cp-tank-stage .wo-campaign-media{width:min(129%,calc((100svh - 170px) * 1.777))}
 }
 @media(max-width:700px){
- .wo-campaign.cp-tank-stage:is(.lc-home,.lc-tank){height:clamp(555px,calc(100svh - 125px),646px)}
- .wo-campaign.cp-tank-stage .wo-campaign-media{width:min(122%,calc((100svh - 280px) * .8))}
- .wo-campaign.cp-tank-stage .wo-campaign-media>img{mask-image:linear-gradient(180deg,transparent,#000 13%)!important}
- .wo-campaign.cp-tank-stage .lc-title{padding-top:22px}
- .wo-campaign.cp-tank-stage .lc-title h1{font-size:clamp(60px,15vw,93px)}
+ .wo-campaign.cp-tank-stage:is(.lc-home,.lc-tank){
+  display:flex;flex-direction:column;height:auto;min-height:calc(100svh - 64px);background:#09131a;
+ }
+ .wo-campaign.cp-tank-stage .lc-title{
+  position:relative;inset:auto;transform:none;margin-inline:auto;
+ }
+ .wo-campaign.cp-tank-stage .lc-title h1{font-size:clamp(52px,14vw,86px)}
+ .wo-campaign.cp-tank-stage .cp-hero-brand,.wo-campaign.cp-tank-stage .cp-hero-price{line-height:1.35}
+ .wo-campaign.cp-tank-stage .lc-title p{line-height:1.4}
+ .wo-campaign.cp-tank-stage .wo-campaign-media{
+  position:relative;inset:auto;transform:none;order:1;flex:none;
+  width:100%;aspect-ratio:10/9;margin-top:auto;overflow:hidden;
+  mask-image:linear-gradient(180deg,transparent,#000 5%);
+ }
+ .wo-campaign.cp-tank-stage .wo-campaign-media>img{
+  position:absolute;bottom:0;left:50%;width:112%;height:auto;
+  transform:translateX(-50%)!important;mask-image:none!important;
+ }
 }
 .cp-lineup .lc-grid .lc-card figure{position:relative;padding:0;overflow:visible}
 .cp-lineup .lc-grid .lc-card figure img{
@@ -496,7 +509,17 @@ body.wedison-theme :is(.retail-heading,.baas-intro,.hub-heading) > p:not(.hub-ki
 body.wedison-theme .retail-hero-art>span{color:#7899b44d}
 body.wedison-theme .retail-art-line{background:#b9ccdc}
 .wo-campaign.cp-tank-stage .lc-title{padding-top:clamp(10px,1.9vh,21px)}
-@media(max-width:700px){.wo-campaign.cp-tank-stage .lc-title{padding-top:22px}}
+@media(max-width:700px){
+ .wo-campaign.cp-tank-stage .lc-title{padding-top:clamp(20px,calc((100svh - 560px) * .22),64px)}
+}
+@media(max-width:700px) and (max-height:620px){
+ .wo-campaign.cp-tank-stage .lc-title{padding-top:12px}
+ .wo-campaign.cp-tank-stage .lc-title h1{font-size:clamp(46px,12.75vw,68px)}
+ .wo-campaign.cp-tank-stage .lc-title p{margin-top:5px}
+ .wo-campaign.cp-tank-stage .cp-hero-price{margin-bottom:7px}
+ .wo-campaign.cp-tank-stage .wo-campaign-media{aspect-ratio:100/82}
+ .wo-campaign.cp-tank-stage .wo-campaign-media>img{width:102%}
+}
 .lc-partners .cp-partner-name{display:grid;place-content:center;gap:2px;text-align:center;color:var(--wb-ink)}
 .lc-partners .cp-partner-name small{color:var(--wb-muted);font-size:11px}
 
@@ -899,4 +922,19 @@ body.wedison-theme .purpose-actions>a:focus-visible {outline:2px solid #145759;o
 }
 body.wedison-theme .center-layout>img.experience-real-photo {
  width:100%;height:auto;aspect-ratio:1.04;object-fit:cover;object-position:center 56%;display:block;
+}
+
+#wd-battery-details .cp-tile > div{flex:1;display:flex;flex-direction:column}
+#wd-battery-details .cp-tile > div .cp-link{margin-top:auto;align-self:flex-start}
+#wd-battery-details .cp-tile > img{width:100%;height:auto;max-height:none;aspect-ratio:4/5}
+#wd-battery-details .cp-tile > img.cp-tech-art{object-fit:contain;object-position:center;background:#323e47}
+#wd-battery-details .cp-tile > img[src*="home-charger-full"]{object-fit:contain;object-position:center;background:#5d6d7f}
+.cp-connector.cp-connector-with-views{
+ display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);
+ gap:clamp(24px,5vw,72px);align-items:center;padding:0;border:0;background:none;
+}
+.cp-connector-views{margin:0}
+.cp-connector-views img{display:block;width:100%;height:auto;border-radius:10px}
+@media(max-width:760px){
+ .cp-connector.cp-connector-with-views{grid-template-columns:minmax(0,1fr)}
 }
