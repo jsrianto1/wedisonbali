@@ -938,3 +938,33 @@ body.wedison-theme .center-layout>img.experience-real-photo {
 @media(max-width:760px){
  .cp-connector.cp-connector-with-views{grid-template-columns:minmax(0,1fr)}
 }
+
+/* Public company profile: partners by sector, separate from live station status. */
+.wp-partners{color:var(--wb-ink);scroll-margin-top:100px}
+.wp-partners-home{width:min(1260px,calc(100% - 2 * clamp(20px,5vw,64px)));margin:clamp(44px,7vw,88px) auto}
+.wp-partners-detail,.wp-opportunities{margin-block:clamp(38px,6vw,72px)}
+.wp-partners>header{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px 24px;margin-bottom:22px}
+.wp-partners h2,.wp-opportunities h2{margin:0;font-size:clamp(28px,4.1vw,48px);line-height:1.12;letter-spacing:-.04em}
+.wp-partner-logos,.wp-opportunities ul{list-style:none;padding:0;margin:0;display:grid}
+.wp-partners-home .wp-partner-logos{grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--wb-border)}
+.wp-partner-logos>li{display:flex;flex-direction:column;gap:8px;min-width:0;line-height:1.35}
+.wp-partners-home li{border-bottom:1px solid var(--wb-border);align-items:center;justify-content:center;text-align:center;padding:16px 8px;min-height:108px}
+.wp-partner-logos img{display:block;width:min(100%,106px);height:44px;object-fit:contain;mix-blend-mode:multiply}
+.wp-partner-logos strong{font-size:clamp(13px,1.3vw,16px);font-weight:650;overflow-wrap:anywhere}
+.wp-partner-logos p,.wp-opportunities p{font-size:14px;line-height:1.55;color:var(--wb-muted);margin:0}
+.wp-partner-group{display:grid;grid-template-columns:minmax(0,.32fr) minmax(0,1fr);gap:14px 24px;border-top:1px solid var(--wb-border);padding-block:22px}
+.wp-partner-group:last-child{border-bottom:1px solid var(--wb-border)}
+.wp-partner-group h3,.wp-opportunities h3{font-size:clamp(17px,2vw,22px);letter-spacing:-.012em;line-height:1.2;margin:0;color:var(--wb-ink)}
+.wp-partner-group .wp-partner-logos{grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:20px}
+.wp-partner-group .wp-partner-logos img{height:42px;object-position:left}
+.wp-opportunities ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;margin-top:18px}
+.wp-opportunities li{border-top:1px solid var(--wb-border);padding:16px 0}
+.wp-opportunities p{margin-top:8px}
+body.wedison-theme .wedison-purpose p.purpose-regional{margin-top:14px;max-width:72ch}
+@media(max-width:760px){
+ .wp-partners-home .wp-partner-logos{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .wp-partner-group{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:520px){
+ .wp-opportunities ul{grid-template-columns:minmax(0,1fr)}
+}
