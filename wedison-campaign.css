@@ -734,6 +734,24 @@ body.wedison-theme[data-model-world] .cp-edpower-charge-photo {
  width:min(100%,440px); justify-self:center; background:none; border:0; border-radius:10px;overflow:hidden;
 }
 body.wedison-theme[data-model-world] .cp-edpower-charge-photo img {max-height:none;width:100%;height:auto}
+
+@media(max-width:700px){
+ /* Use one anchor offset for both sticky bars, independent of shared stylesheets. */
+ html:has(body[data-model-world="edpower"] #pengisian:target){scroll-padding-top:128px}
+ body.wedison-theme[data-model-world="edpower"] #pengisian{
+  grid-template-columns:minmax(0,1fr); gap:0; padding-block-start:24px; scroll-margin-top:48px;
+ }
+ body.wedison-theme[data-model-world="edpower"] #pengisian:target{scroll-margin-top:0}
+ body.wedison-theme[data-model-world="edpower"] #pengisian .ps-charge-copy{display:contents}
+ body.wedison-theme[data-model-world="edpower"] #pengisian .ps-charge-copy h2{font-size:clamp(27px,8.6vw,35px)}
+ body.wedison-theme[data-model-world="edpower"] #pengisian .ps-kicker{margin-bottom:8px}
+ body.wedison-theme[data-model-world="edpower"] #pengisian .ps-charge-copy>:not(.ps-kicker,h2){order:1}
+ body.wedison-theme[data-model-world="edpower"] #pengisian .cp-edpower-charge-photo{
+  width:min(100%,440px,max(200px,calc((100svh - 255px) * .8)));
+  margin:14px 0 0;
+ }
+ body.wedison-theme[data-model-world="edpower"] #pengisian .ps-text-link{justify-self:start}
+}
 body.wedison-theme[data-model-world] .ps-features {background:#fff}
 body.wedison-theme[data-model-world] .ps-tile-label small {display:none}
 body.wedison-theme #galeri.mw-gallery {background:#fff}
