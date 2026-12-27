@@ -27,8 +27,38 @@
     if(scrollList)results.scrollTo({top:card.offsetTop-12,behavior:'auto'});
   }
   if(window.L){
-    map=L.map('rb-map',{scrollWheelZoom:false}).setView([-8.61,115.22],10);
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
+    map=L.map('rb-map',{scrollWheelZoom:false,maxZoom:19}).setView([-8.61,115.22],10);
+    const canvas=map.getContainer();
+    const raster=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
+      maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+    });
+    let vector, timeout;
+    const showRaster=()=>{
+      clearTimeout(timeout);
+      if(vector && map.hasLayer(vector)) map.removeLayer(vector);
+      if(!map.hasLayer(raster)) raster.addTo(map);
+      canvas.dataset.basemap='raster';
+    };
+    if(typeof L.maplibreGL==='function' && window.maplibregl){
+      try{
+        canvas.dataset.basemap='loading';
+        map.createPane('wedison-basemap').style.zIndex=200;
+        vector=L.maplibreGL({
+          pane:'wedison-basemap', interactive:false,
+          style:'https://tiles.openfreemap.org/styles/bright'
+        });
+        vector.addTo(map);
+        timeout=setTimeout(showRaster,9000);
+        vector.getMaplibreMap().once('load',()=>{
+          clearTimeout(timeout);
+          if(map.hasLayer(vector)) canvas.dataset.basemap='vector';
+        });
+      }catch(_){
+        // The adapter may register Leaflet handlers before WebGL initialization throws.
+        if(vector && !vector.getMaplibreMap()) vector.onRemove=()=>vector.getContainer()?.remove();
+        showRaster();
+      }
+    }else{showRaster();}
     layer=L.layerGroup().addTo(map);
     cards.forEach(card=>{
       if(!card.dataset.point)return;

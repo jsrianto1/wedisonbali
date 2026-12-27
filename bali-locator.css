@@ -206,3 +206,5 @@ body.wedison-theme .rb-network-atlas .rb-locator {
  .rb-network-atlas .rb-results {grid-template-columns:minmax(0,1fr);max-height:385px}
  .rb-network-atlas .rb-map-legend {justify-content:flex-start}
 }
+
+.rb-network-atlas .leaflet-tile-pane {filter:none}
